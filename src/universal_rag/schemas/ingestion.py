@@ -3,7 +3,7 @@
 from datetime import datetime
 from typing import Any, Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 
 JobStatus = Literal["queued", "running", "completed", "failed", "cancelled"]
 
@@ -11,7 +11,10 @@ JobStatus = Literal["queued", "running", "completed", "failed", "cancelled"]
 class IngestionJobResponse(BaseModel):
     """Schema for ingestion job status."""
 
+    model_config = ConfigDict(from_attributes=True)
+
     id: str
+    knowledge_base_id: str | None = None
     dataset_id: str
     document_id: str | None = None
     source_type: Literal["file_upload", "web_crawl", "api"]

@@ -60,14 +60,15 @@ async def test_v1_module_stubs_return_501(async_client: AsyncClient) -> None:
     )
     assert auth_resp.status_code == 501
 
-    # Test documents stub (Phase 3)
-    dummy_id = "00000000-0000-0000-0000-000000000001"
-    doc_resp = await async_client.get(f"/api/v1/datasets/{dummy_id}/documents")
-    assert doc_resp.status_code == 501
-
-    # Test ingestion stub (Phase 3)
-    ingest_resp = await async_client.get(f"/api/v1/ingestion/jobs/{dummy_id}")
-    assert ingest_resp.status_code == 501
+    # Test web crawl stub (Phase 5)
+    crawl_resp = await async_client.post(
+        "/api/v1/ingestion/crawl",
+        json={
+            "dataset_id": "00000000-0000-0000-0000-000000000001",
+            "target_url": "https://example.com",
+        },
+    )
+    assert crawl_resp.status_code == 501
 
     # Test retrieval stub (Phase 5)
     retrieval_resp = await async_client.post(

@@ -137,7 +137,7 @@ uvicorn universal_rag.main:app --reload --host 0.0.0.0 --port 8000
 Run the test suite and quality gates from PowerShell:
 
 ```powershell
-# Run deterministic tests (39 tests)
+# Run full test suite (95 tests)
 .\.venv\Scripts\pytest.exe -v
 
 # Run linter
@@ -149,3 +149,52 @@ Run the test suite and quality gates from PowerShell:
 # Run static type checker
 .\.venv\Scripts\mypy.exe src tests
 ```
+
+---
+
+## Phase 3: Document Ingestion Pipeline
+
+### 1. Document Upload Endpoint
+- **URL:** `POST /api/v1/knowledge-bases/{knowledge_base_id}/datasets/{dataset_id}/documents/upload`
+- **Method:** `POST` (multipart/form-data with file field `file`)
+- **Authentication:** Admin Bearer JWT or `X-API-Key: <ADMIN_API_KEY>`
+- **Response:** `202 Accepted` returning `document_id`, `job_id`, `status: "queued"`, and safe metadata.
+- **Async Execution:** Returns immediately; background task or worker claims and processes the ingestion job asynchronously.
+
+### 2. Supported Formats & Size Limits
+- **Formats:** PDF (`.pdf`), DOCX (`.docx`), TXT (`.txt`), Markdown (`.md`, `.markdown`).
+- **File Validation:**
+  - Content size enforced in 64KB bounded streaming chunks up to `MAX_UPLOAD_SIZE_BYTES` (default: 50MB).
+  - Magic byte inspection prevents file spoofing (verifies `%PDF-`, PK zip headers for DOCX, null byte binary rejection for text/markdown).
+  - Empty files and unreadable streams are rejected with `422 Unprocessable Content`.
+  - Scanned PDFs requiring OCR are rejected with clear actionable messaging (`OCR is not configured in this pipeline`).
+
+### 3. Durable Storage Backend
+- Configured via `STORAGE_BACKEND=local` and `STORAGE_LOCAL_DIR=./data/uploads`.
+- Streamed in 64KB bounded chunks to disk with SHA-256 checksum calculation.
+- Paths use sanitized filenames under `{dataset_id}/{safe_filename}` preventing path traversal.
+- **Production Note:** When running in containerized environments (Docker, Kubernetes), `STORAGE_LOCAL_DIR` must be mounted on a persistent volume. Ephemeral container filesystems will lose raw documents across pod restarts.
+
+### 4. Background Ingestion Worker
+- **Atomic Claims:** Atomic SQL `UPDATE ... WHERE id = :job_id AND status = 'queued' RETURNING ...` guarantees single-worker execution.
+- **Workflow:** `queued -> running -> (parse -> chunk -> embed -> upsert) -> indexed` (or `failed`).
+- **Deterministic Vectors:** Qdrant point IDs are generated via UUID5 namespace hashes (`{kb_id}:{dataset_id}:{doc_id}:{chunk_index}`), guaranteeing complete idempotency and avoiding duplicate points on retries.
+- **Compensating Rollback:** If vector upsert or database persistence fails, all indexed points for the document are purged from Qdrant, the job is marked `failed`, and safe sanitized error details are recorded.
+
+### 5. Chunking Strategy & Semantics
+- **Character-Based:** `DEFAULT_CHUNK_SIZE=500` and `DEFAULT_CHUNK_OVERLAP=50` represent **character counts**, not tokens.
+- **Linguistic Awareness:** Splits on paragraph (`\n\n`) and sentence (`.`, `!`, `?`, `\n`) boundaries before applying hard character cuts.
+- **Unicode Support:** Safely handles Devanagari (Hindi), Hinglish, and multi-byte Unicode without splitting surrogate pairs or characters.
+
+### 6. Local Embedding Inference (`Qwen/Qwen3-Embedding-0.6B`)
+- **Device:** CPU or CUDA (`LOCAL_EMBEDDING_DEVICE=cpu` or `cuda`).
+- **Dimensions:** Native 1024-dimensional vectors, L2 normalized.
+- **Lifecycle:** Loaded once onto the FastAPI ASGI lifespan `app.state.embedding_service`; unloaded cleanly on shutdown.
+- **Weight Setup:** To run real weights offline, place weights in `LOCAL_EMBEDDING_CACHE_DIR` or let HuggingFace cache download them once. In unit tests, mocks are used so tests run deterministically with zero internet access.
+
+### 7. Document Management & Status Inspection Endpoints
+- `GET /api/v1/knowledge-bases/{kb_id}/datasets/{dataset_id}/documents` — Paginated list of documents with counts and statuses.
+- `GET /api/v1/knowledge-bases/{kb_id}/datasets/{dataset_id}/documents/{document_id}` — Document details.
+- `GET /api/v1/knowledge-bases/{kb_id}/datasets/{dataset_id}/documents/{document_id}/status` — Current processing status, chunk count, error details.
+- `DELETE /api/v1/knowledge-bases/{kb_id}/datasets/{dataset_id}/documents/{document_id}` — Deletes document record, cleans up raw storage file, and purges points from Qdrant.
+- `GET /api/v1/ingestion/jobs/{job_id}` — Ingestion job status, progress percentage, chunk counts, and safe error details.

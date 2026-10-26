@@ -56,6 +56,21 @@ async def lifespan(app: FastAPI) -> AsyncGenerator[None, None]:
         except Exception as exc:
             logger.warning("Could not establish Qdrant client on startup: %s", exc)
 
+    # Attach storage and local embedding service to app.state
+    from universal_rag.services.embeddings.local import LocalEmbeddingService
+    from universal_rag.services.storage.local import LocalStorage
+
+    app.state.document_storage = LocalStorage(settings.STORAGE_LOCAL_DIR)
+    app.state.embedding_service = LocalEmbeddingService(
+        model_id=settings.LOCAL_EMBEDDING_MODEL_ID,
+        dimension=settings.LOCAL_EMBEDDING_DIMENSION,
+        device=settings.LOCAL_EMBEDDING_DEVICE,
+        batch_size=settings.LOCAL_EMBEDDING_BATCH_SIZE,
+        normalize=settings.LOCAL_EMBEDDING_NORMALIZE,
+        query_prefix=settings.LOCAL_EMBEDDING_QUERY_PREFIX,
+        mock_mode=settings.is_testing,
+    )
+
     yield
 
     # Clean shutdown

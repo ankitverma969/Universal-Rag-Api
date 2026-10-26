@@ -97,6 +97,28 @@ class EmbeddingError(AppError):
         )
 
 
+class StorageError(AppError):
+    """File storage read, write, or permission failure."""
+
+    def __init__(self, message: str, details: dict[str, Any] | None = None) -> None:
+        super().__init__(
+            message=f"Storage error: {message}",
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            details=details,
+        )
+
+
+class ParsingError(AppError):
+    """Document parsing or text extraction failure."""
+
+    def __init__(self, message: str, details: dict[str, Any] | None = None) -> None:
+        super().__init__(
+            message=f"Parsing error: {message}",
+            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            details=details,
+        )
+
+
 def register_exception_handlers(app: FastAPI) -> None:
     """Register uniform JSON exception handlers on the FastAPI application."""
 
