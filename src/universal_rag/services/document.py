@@ -58,6 +58,7 @@ class DocumentService:
             content_type=doc.content_type,
             file_size_bytes=doc.file_size_bytes,
             status=doc.status,  # type: ignore[arg-type]
+            version=doc.version,
             chunk_count=doc.chunk_count,
             error_message=doc.error_message,
             metadata=doc.metadata_payload or {},
@@ -125,37 +126,26 @@ class DocumentService:
                         },
                     )
 
-                # Safe replacement policy: purge old vectors and storage
+                # Safe replacement policy:
+                # Do NOT purge old vectors and do NOT delete old storage yet!
+                # Target version will be indexed first before atomic activation.
+                # If existing doc was INDEXED, keep it INDEXED so current queries remain served.
+                # If existing doc was FAILED or PENDING, target version is existing_doc.version or 1.
                 logger.info(
-                    "Replacing existing document %s ('%s') in collection '%s'",
+                    "Staging replacement for document %s ('%s') with new file '%s'",
                     existing_doc.id,
                     safe_filename,
-                    kb.qdrant_collection_name,
+                    storage_meta.storage_key,
                 )
-                try:
-                    await self.vector_store.delete_by_document_id(
-                        kb.qdrant_collection_name, str(existing_doc.id)
-                    )
-                except Exception as purge_err:
-                    logger.warning(
-                        "Vector purge during document replacement warning: %s", purge_err
-                    )
+                if existing_doc.status == DocumentStatus.INDEXED:
+                    target_version = (existing_doc.version or 1) + 1
+                else:
+                    target_version = existing_doc.version or 1
+                    existing_doc.status = DocumentStatus.PENDING
 
-                if existing_doc.file_path and existing_doc.file_path != storage_meta.storage_key:
-                    await self.storage.delete_file(existing_doc.file_path)
-
-                existing_doc.file_path = storage_meta.storage_key
-                existing_doc.file_size_bytes = storage_meta.file_size_bytes
-                existing_doc.content_type = storage_meta.content_type
-                existing_doc.status = DocumentStatus.PENDING
-                existing_doc.chunk_count = 0
-                existing_doc.error_message = None
-                existing_doc.metadata_payload = {
-                    "checksum": storage_meta.sha256_checksum,
-                    "replacement_of": str(existing_doc.id),
-                }
                 doc = existing_doc
             else:
+                target_version = 1
                 doc = await self.doc_repo.create(
                     id=uuid.uuid4(),
                     dataset_id=dataset_id,
@@ -163,12 +153,13 @@ class DocumentService:
                     content_type=storage_meta.content_type,
                     file_size_bytes=storage_meta.file_size_bytes,
                     file_path=storage_meta.storage_key,
+                    version=1,
                     status=DocumentStatus.PENDING,
                     chunk_count=0,
                     metadata_payload={"checksum": storage_meta.sha256_checksum},
                 )
 
-            # Create IngestionJob
+            # Create IngestionJob with target_version and target_file_path
             job = await self.job_repo.create(
                 id=uuid.uuid4(),
                 knowledge_base_id=kb.id,
@@ -179,6 +170,8 @@ class DocumentService:
                 progress_percentage=0.0,
                 processed_chunks=0,
                 total_chunks=0,
+                target_version=target_version,
+                target_file_path=storage_meta.storage_key,
                 error_details=None,
             )
             await self.session.flush()

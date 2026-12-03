@@ -47,6 +47,7 @@ class Document(IdentifiableBase):
     status: Mapped[str] = mapped_column(
         String(50), default=DocumentStatus.PENDING, index=True, nullable=False
     )
+    version: Mapped[int] = mapped_column(Integer, default=1, nullable=False)
     chunk_count: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
     error_message: Mapped[str | None] = mapped_column(Text, nullable=True)
     metadata_payload: Mapped[dict[str, Any]] = mapped_column(JSON, default=dict, nullable=False)

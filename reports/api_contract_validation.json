@@ -1,0 +1,263 @@
+{
+  "timestamp_utc": "2026-11-05T13:28:58.813817+00:00",
+  "total_contract_tests": 19,
+  "passed_tests": 19,
+  "failed_tests": 0,
+  "all_passed": true,
+  "results": [
+    {
+      "test_id": "TEST-01",
+      "name": "System Health Liveness/Readiness",
+      "method": "GET",
+      "endpoint": "/health",
+      "expected_status": 200,
+      "actual_status": 200,
+      "passed": true,
+      "latency_ms": 2038.61,
+      "details": {
+        "status": "healthy",
+        "version": "0.1.0",
+        "environment": "development",
+        "timestamp": "2026-11-05T13:28:09.374975+00:00",
+        "components": {
+          "postgresql": {
+            "status": "healthy",
+            "latency_ms": 138.02,
+            "details": null
+          },
+          "qdrant": {
+            "status": "healthy",
+            "latency_ms": 1823.14,
+            "details": null
+          }
+        }
+      }
+    },
+    {
+      "test_id": "TEST-02",
+      "name": "Get Real Knowledge Base",
+      "method": "GET",
+      "endpoint": "/api/v1/knowledge-bases/f09d2878-d7ea-49f2-b715-2b8bb8a5be7d",
+      "expected_status": 200,
+      "actual_status": 200,
+      "passed": true,
+      "latency_ms": 174.42,
+      "details": {
+        "kb_name": "Universal RAG - Real PDF Knowledge Base"
+      }
+    },
+    {
+      "test_id": "TEST-03",
+      "name": "Create Knowledge Base",
+      "method": "POST",
+      "endpoint": "/api/v1/knowledge-bases",
+      "expected_status": 201,
+      "actual_status": 201,
+      "passed": true,
+      "latency_ms": 2493.43,
+      "details": {
+        "created_kb_id": "c2be0668-9c07-4918-8cca-5d6480c39986"
+      }
+    },
+    {
+      "test_id": "TEST-04",
+      "name": "Create Dataset",
+      "method": "POST",
+      "endpoint": "/api/v1/knowledge-bases/c2be0668-9c07-4918-8cca-5d6480c39986/datasets",
+      "expected_status": 201,
+      "actual_status": 201,
+      "passed": true,
+      "latency_ms": 78.9,
+      "details": {
+        "created_dataset_id": "608c2993-a507-4a2f-be9f-51a2c4169c91"
+      }
+    },
+    {
+      "test_id": "TEST-05",
+      "name": "List Datasets in Real KB",
+      "method": "GET",
+      "endpoint": "/api/v1/knowledge-bases/f09d2878-d7ea-49f2-b715-2b8bb8a5be7d/datasets",
+      "expected_status": 200,
+      "actual_status": 200,
+      "passed": true,
+      "latency_ms": 172.71,
+      "details": {
+        "dataset_count": 1
+      }
+    },
+    {
+      "test_id": "TEST-06",
+      "name": "Create Scoped Consumer API Key",
+      "method": "POST",
+      "endpoint": "/api/v1/consumer-keys",
+      "expected_status": 201,
+      "actual_status": 201,
+      "passed": true,
+      "latency_ms": 107.12,
+      "details": {
+        "key_id": "279fe9c1-5e3d-4a7e-b48c-cdb5019ec2d8",
+        "scoped_to": [
+          "f09d2878-d7ea-49f2-b715-2b8bb8a5be7d"
+        ]
+      }
+    },
+    {
+      "test_id": "TEST-07",
+      "name": "Authorized Retrieval with Consumer Key & Provenance Metadata",
+      "method": "POST",
+      "endpoint": "/api/v1/knowledge-bases/f09d2878-d7ea-49f2-b715-2b8bb8a5be7d/query",
+      "expected_status": 200,
+      "actual_status": 200,
+      "passed": true,
+      "latency_ms": 34450.85,
+      "details": {
+        "total_results": 3,
+        "top_filename": "02_WIPO_Treaty-GRATK-2024.pdf",
+        "top_page": 4,
+        "top_score": 0.8008066
+      }
+    },
+    {
+      "test_id": "TEST-08",
+      "name": "Scope Enforcement: Tenant Isolation Block on Unauthorized KB",
+      "method": "POST",
+      "endpoint": "/api/v1/knowledge-bases/c2be0668-9c07-4918-8cca-5d6480c39986/query",
+      "expected_status": 403,
+      "actual_status": 403,
+      "passed": true,
+      "latency_ms": 109.07,
+      "details": {
+        "error_detail": "Forbidden: API key is not authorized to access this Knowledge Base."
+      }
+    },
+    {
+      "test_id": "TEST-09",
+      "name": "Authentication Gate: Missing Credentials Rejected",
+      "method": "POST",
+      "endpoint": "/api/v1/knowledge-bases/f09d2878-d7ea-49f2-b715-2b8bb8a5be7d/query",
+      "expected_status": 401,
+      "actual_status": 401,
+      "passed": true,
+      "latency_ms": 7.39,
+      "details": {}
+    },
+    {
+      "test_id": "TEST-10",
+      "name": "Authentication Gate: Invalid Key Rejected",
+      "method": "POST",
+      "endpoint": "/api/v1/knowledge-bases/f09d2878-d7ea-49f2-b715-2b8bb8a5be7d/query",
+      "expected_status": 401,
+      "actual_status": 401,
+      "passed": true,
+      "latency_ms": 42.14,
+      "details": {}
+    },
+    {
+      "test_id": "TEST-11",
+      "name": "Input Validation: Oversized Query (>2000 chars) Blocked",
+      "method": "POST",
+      "endpoint": "/api/v1/knowledge-bases/f09d2878-d7ea-49f2-b715-2b8bb8a5be7d/query",
+      "expected_status": 422,
+      "actual_status": 422,
+      "passed": true,
+      "latency_ms": 47.47,
+      "details": {}
+    },
+    {
+      "test_id": "TEST-12",
+      "name": "Dataset-Filtered Retrieval",
+      "method": "POST",
+      "endpoint": "/api/v1/knowledge-bases/f09d2878-d7ea-49f2-b715-2b8bb8a5be7d/query",
+      "expected_status": 200,
+      "actual_status": 200,
+      "passed": true,
+      "latency_ms": 5641.22,
+      "details": {
+        "filtered_dataset_id": "0f1343d6-521e-400f-84f0-4fdfbfadba43"
+      }
+    },
+    {
+      "test_id": "TEST-13",
+      "name": "Empty-Result Graceful Handling",
+      "method": "POST",
+      "endpoint": "/api/v1/knowledge-bases/f09d2878-d7ea-49f2-b715-2b8bb8a5be7d/query",
+      "expected_status": 200,
+      "actual_status": 200,
+      "passed": true,
+      "latency_ms": 3647.64,
+      "details": {
+        "returned_results": 0
+      }
+    },
+    {
+      "test_id": "TEST-14",
+      "name": "Multipart PDF Upload to Dataset",
+      "method": "POST",
+      "endpoint": "/api/v1/knowledge-bases/c2be0668-9c07-4918-8cca-5d6480c39986/datasets/608c2993-a507-4a2f-be9f-51a2c4169c91/documents/upload",
+      "expected_status": 202,
+      "actual_status": 202,
+      "passed": true,
+      "latency_ms": 209.78,
+      "details": {
+        "uploaded_doc_id": "4c82a174-8737-4d09-8df5-b5fa48a2e614"
+      }
+    },
+    {
+      "test_id": "TEST-15",
+      "name": "Document Status Polling",
+      "method": "GET",
+      "endpoint": "/api/v1/knowledge-bases/c2be0668-9c07-4918-8cca-5d6480c39986/datasets/608c2993-a507-4a2f-be9f-51a2c4169c91/documents/4c82a174-8737-4d09-8df5-b5fa48a2e614/status",
+      "expected_status": 200,
+      "actual_status": 200,
+      "passed": true,
+      "latency_ms": 62.61,
+      "details": {
+        "status": "pending"
+      }
+    },
+    {
+      "test_id": "TEST-16",
+      "name": "Document Deletion and Cleanup",
+      "method": "DELETE",
+      "endpoint": "/api/v1/knowledge-bases/c2be0668-9c07-4918-8cca-5d6480c39986/datasets/608c2993-a507-4a2f-be9f-51a2c4169c91/documents/4c82a174-8737-4d09-8df5-b5fa48a2e614",
+      "expected_status": 200,
+      "actual_status": 200,
+      "passed": true,
+      "latency_ms": 510.35,
+      "details": {}
+    },
+    {
+      "test_id": "TEST-17",
+      "name": "Revoke Consumer API Key",
+      "method": "DELETE",
+      "endpoint": "/api/v1/consumer-keys/279fe9c1-5e3d-4a7e-b48c-cdb5019ec2d8",
+      "expected_status": 200,
+      "actual_status": 200,
+      "passed": true,
+      "latency_ms": 60.97,
+      "details": {}
+    },
+    {
+      "test_id": "TEST-18",
+      "name": "Post-Revocation Authentication Rejection",
+      "method": "POST",
+      "endpoint": "/api/v1/knowledge-bases/f09d2878-d7ea-49f2-b715-2b8bb8a5be7d/query",
+      "expected_status": 401,
+      "actual_status": 401,
+      "passed": true,
+      "latency_ms": 30.99,
+      "details": {}
+    },
+    {
+      "test_id": "TEST-19",
+      "name": "Delete Disposable Knowledge Base",
+      "method": "DELETE",
+      "endpoint": "/api/v1/knowledge-bases/c2be0668-9c07-4918-8cca-5d6480c39986",
+      "expected_status": 200,
+      "actual_status": 200,
+      "passed": true,
+      "latency_ms": 1565.51,
+      "details": {}
+    }
+  ]
+}

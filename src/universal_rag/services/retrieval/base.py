@@ -33,3 +33,12 @@ class BaseReranker(ABC):
         limit: int = 5,
     ) -> list[RetrievedChunk]:
         """Rerank preliminary retrieved chunks to prioritize the most semantically relevant."""
+
+    @abstractmethod
+    async def rerank_with_status(
+        self,
+        query: str,
+        chunks: list[RetrievedChunk],
+        limit: int = 5,
+    ) -> tuple[list[RetrievedChunk], bool]:
+        """Rerank preliminary retrieved chunks, returning (reranked_chunks, fallback_used)."""

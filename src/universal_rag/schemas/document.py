@@ -19,6 +19,7 @@ class DocumentResponse(BaseModel):
     content_type: str
     file_size_bytes: int
     status: DocumentStatus
+    version: int = 1
     chunk_count: int = 0
     error_message: str | None = None
     metadata: dict[str, Any] = Field(default_factory=dict)

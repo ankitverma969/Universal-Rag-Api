@@ -1,15 +1,36 @@
 """Ingestion tracking and website crawling routes."""
 
 import uuid
+from typing import Any
 
-from fastapi import APIRouter, HTTPException, status
+from fastapi import APIRouter, HTTPException, Query, status
 
-from universal_rag.api.deps import AdminAuthDep, JobRepoDep
+from universal_rag.api.deps import AdminAuthDep, JobRepoDep, WorkerDep
 from universal_rag.core.errors import NotFoundError
 from universal_rag.schemas.common import APIResponse
 from universal_rag.schemas.ingestion import IngestionJobResponse, WebCrawlRequest
 
 router = APIRouter(prefix="/ingestion", tags=["Ingestion & Web Crawling"])
+
+
+@router.post(
+    "/recover",
+    response_model=APIResponse[dict[str, Any]],
+    summary="Recover and reprocess stuck ingestion jobs",
+    status_code=status.HTTP_200_OK,
+)
+async def recover_jobs(
+    worker: WorkerDep,
+    admin_auth: AdminAuthDep,
+    batch_size: int = Query(default=10, ge=1, le=100),
+) -> APIResponse[dict[str, Any]]:
+    """Scan for stuck or expired ingestion jobs and attempt recovery."""
+    recovered_ids = await worker.recover_stuck_jobs(batch_size=batch_size)
+    return APIResponse(
+        success=True,
+        message=f"Recovered {len(recovered_ids)} ingestion jobs.",
+        data={"recovered_count": len(recovered_ids), "job_ids": [str(j) for j in recovered_ids]},
+    )
 
 
 @router.get(

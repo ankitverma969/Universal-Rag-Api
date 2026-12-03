@@ -1,5 +1,4 @@
-"""API v1 routers."""
-
+from universal_rag.api.v1.api_keys import router as consumer_keys_router
 from universal_rag.api.v1.auth import router as auth_router
 from universal_rag.api.v1.datasets import router as datasets_router
 from universal_rag.api.v1.documents import router as documents_router
@@ -10,6 +9,7 @@ from universal_rag.api.v1.query import router as retrieval_router
 
 __all__ = [
     "auth_router",
+    "consumer_keys_router",
     "datasets_router",
     "documents_router",
     "health_router",

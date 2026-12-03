@@ -1,5 +1,6 @@
 """Local embedding provider implementation and inference contracts."""
 
+import asyncio
 import logging
 import math
 from typing import Any
@@ -25,7 +26,9 @@ class LocalEmbeddingService(BaseLocalEmbeddingProvider):
         batch_size: int = 32,
         normalize: bool = True,
         query_prefix: str = "Instruct: Given a web search query, retrieve relevant passages that answer the query\nQuery: ",
+        cache_dir: str | None = None,
         mock_mode: bool = False,
+        offline: bool = False,
     ) -> None:
         self._model_id = model_id
         self._dimension = dimension
@@ -33,7 +36,9 @@ class LocalEmbeddingService(BaseLocalEmbeddingProvider):
         self._batch_size = batch_size
         self._normalize = normalize
         self._query_prefix = query_prefix
+        self._cache_dir = cache_dir
         self._mock_mode = mock_mode
+        self._offline = offline
         self._model: Any = None
         self._is_loaded = False
 
@@ -52,6 +57,10 @@ class LocalEmbeddingService(BaseLocalEmbeddingProvider):
     @property
     def query_prefix(self) -> str:
         return self._query_prefix
+
+    @property
+    def is_offline(self) -> bool:
+        return self._offline
 
     def format_query(self, query: str) -> str:
         """Apply model-specific query instruction prefix if configured."""
@@ -81,11 +90,17 @@ class LocalEmbeddingService(BaseLocalEmbeddingProvider):
         if self._is_loaded:
             return
 
+        if self._mock_mode:
+            logger.info("Initializing LocalEmbeddingService in mock mode.")
+            self._is_loaded = True
+            return
+
         logger.info(
-            "Initializing local embedding model '%s' on %s (dimension=%d)",
+            "Initializing local embedding model '%s' on %s (dimension=%d, offline=%s)",
             self._model_id,
             self._device,
             self._dimension,
+            self._offline,
         )
         try:
             # Check if transformers/torch is installed for live local inference
@@ -93,31 +108,85 @@ class LocalEmbeddingService(BaseLocalEmbeddingProvider):
                 import torch  # type: ignore[import-not-found]
                 from transformers import AutoModel, AutoTokenizer  # type: ignore[import-not-found]
 
-                tokenizer = AutoTokenizer.from_pretrained(self._model_id)
-                model = AutoModel.from_pretrained(self._model_id).to(self._device)
+                kwargs: dict[str, Any] = {}
+                if self._cache_dir:
+                    kwargs["cache_dir"] = self._cache_dir
+                if self._offline:
+                    kwargs["local_files_only"] = True
+
+                tokenizer = AutoTokenizer.from_pretrained(self._model_id, **kwargs)
+                if tokenizer.pad_token is None:
+                    tokenizer.pad_token = tokenizer.eos_token
+                model = AutoModel.from_pretrained(self._model_id, **kwargs).to(self._device)
+                if hasattr(model, "config") and getattr(model.config, "pad_token_id", None) is None:
+                    model.config.pad_token_id = tokenizer.pad_token_id
                 model.eval()
                 self._model = {"tokenizer": tokenizer, "model": model, "torch": torch}
             except (ImportError, Exception) as dep_err:
-                if not self._mock_mode:
-                    logger.debug(
-                        "Live PyTorch/Transformers not available for '%s' (%s). Operating in interface mode.",
+                if self._offline:
+                    logger.error(
+                        "Live PyTorch/Transformers not available or weights missing for '%s' (%s) in offline mode.",
                         self._model_id,
                         dep_err,
                     )
+                    raise EmbeddingError(
+                        f"Local embedding model '{self._model_id}' weights could not be loaded in offline mode: {dep_err}",
+                        details={
+                            "model_id": self._model_id,
+                            "offline": self._offline,
+                            "error": str(dep_err),
+                        },
+                    ) from dep_err
+                logger.debug(
+                    "Live PyTorch/Transformers not available for '%s' (%s). Operating in interface mode.",
+                    self._model_id,
+                    dep_err,
+                )
 
             self._is_loaded = True
         except Exception as exc:
-            logger.error("Failed to load local embedding model %s: %s", self._model_id, exc)
-            raise EmbeddingError(
-                f"Failed to load local embedding model '{self._model_id}'",
-                details={"model_id": self._model_id, "device": self._device, "error": str(exc)},
-            ) from exc
+            if self._offline:
+                logger.error("Failed to load local embedding model %s: %s", self._model_id, exc)
+                raise EmbeddingError(
+                    f"Failed to load local embedding model '{self._model_id}'",
+                    details={"model_id": self._model_id, "device": self._device, "error": str(exc)},
+                ) from exc
+            self._is_loaded = True
 
     def unload_model(self) -> None:
         """Release loaded model weights from memory."""
         self._model = None
         self._is_loaded = False
         logger.info("Unloaded local embedding model '%s'", self._model_id)
+
+    def _infer_pytorch_sync(self, prepared_docs: list[str]) -> list[list[float]]:
+        """Synchronous PyTorch inference helper intended to run in a worker thread."""
+        tokenizer = self._model["tokenizer"]
+        model = self._model["model"]
+        torch = self._model["torch"]
+
+        all_embeddings: list[list[float]] = []
+        for i in range(0, len(prepared_docs), self._batch_size):
+            batch = prepared_docs[i : i + self._batch_size]
+            inputs = tokenizer(
+                batch,
+                padding=True,
+                truncation=True,
+                max_length=8192,
+                return_tensors="pt",
+            ).to(self._device)
+
+            with torch.no_grad():
+                outputs = model(**inputs)
+                # Mean pooling over attention mask
+                last_hidden = outputs.last_hidden_state
+                attention_mask = inputs["attention_mask"].unsqueeze(-1)
+                embeddings = (last_hidden * attention_mask).sum(dim=1) / attention_mask.sum(dim=1)
+                if self._normalize:
+                    embeddings = torch.nn.functional.normalize(embeddings, p=2, dim=1)
+                all_embeddings.extend(embeddings.cpu().tolist())
+
+        return all_embeddings
 
     async def embed_documents(self, documents: list[str]) -> list[list[float]]:
         """Generate vector embeddings for document chunks in bounded batches."""
@@ -134,34 +203,7 @@ class LocalEmbeddingService(BaseLocalEmbeddingProvider):
         # If live PyTorch/Transformers model is available:
         if self._model and isinstance(self._model, dict) and "model" in self._model:
             try:
-                tokenizer = self._model["tokenizer"]
-                model = self._model["model"]
-                torch = self._model["torch"]
-
-                all_embeddings: list[list[float]] = []
-                for i in range(0, len(prepared_docs), self._batch_size):
-                    batch = prepared_docs[i : i + self._batch_size]
-                    inputs = tokenizer(
-                        batch,
-                        padding=True,
-                        truncation=True,
-                        max_length=8192,
-                        return_tensors="pt",
-                    ).to(self._device)
-
-                    with torch.no_grad():
-                        outputs = model(**inputs)
-                        # Mean pooling or last hidden state
-                        last_hidden = outputs.last_hidden_state
-                        attention_mask = inputs["attention_mask"].unsqueeze(-1)
-                        embeddings = (last_hidden * attention_mask).sum(dim=1) / attention_mask.sum(
-                            dim=1
-                        )
-                        if self._normalize:
-                            embeddings = torch.nn.functional.normalize(embeddings, p=2, dim=1)
-                        all_embeddings.extend(embeddings.cpu().tolist())
-
-                return all_embeddings
+                return await asyncio.to_thread(self._infer_pytorch_sync, prepared_docs)
             except Exception as exc:
                 logger.error("Live local embedding inference error: %s", exc)
                 raise EmbeddingError(
@@ -203,4 +245,12 @@ class LocalEmbeddingService(BaseLocalEmbeddingProvider):
         res = await self.embed_documents([formatted_query])
         if not res:
             raise EmbeddingError("Failed generating query embedding.")
-        return res[0]
+        vec = res[0]
+        if not self.validate_dimension(vec):
+            raise EmbeddingError(
+                f"Query vector dimension mismatch: expected {self._dimension}, received {len(vec)}",
+                details={"expected": self._dimension, "received": len(vec)},
+            )
+        if not self.validate_vector_values(vec):
+            raise EmbeddingError("Query vector contains NaN or infinite values.")
+        return vec

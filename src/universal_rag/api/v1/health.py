@@ -14,12 +14,14 @@ router = APIRouter(prefix="/health", tags=["Health & Observability"])
 
 
 @router.get("/live", summary="Liveness probe")
+@router.get("/liveness", include_in_schema=False)
 async def liveness() -> dict[str, str]:
     """Lightweight process liveness probe. Always returns 200 if process responds."""
     return {"status": "alive"}
 
 
 @router.get("/ready", summary="Readiness probe")
+@router.get("/readiness", include_in_schema=False)
 async def readiness(request: Request, settings: SettingsDep) -> JSONResponse:
     """Readiness probe verifying core dependencies with bounded timeouts.
 
@@ -75,10 +77,11 @@ async def health_status(request: Request, settings: SettingsDep) -> JSONResponse
         comp_status: Literal["healthy", "degraded", "unhealthy", "not_configured"] = (
             "healthy" if healthy else "unhealthy"
         )
+        safe_pg_details = None if settings.is_production else err
         components["postgresql"] = ServiceComponentHealth(
             status=comp_status,
             latency_ms=latency,
-            details=err,
+            details=safe_pg_details,
         )
         if not healthy:
             system_status = "degraded"
@@ -103,10 +106,11 @@ async def health_status(request: Request, settings: SettingsDep) -> JSONResponse
         qcomp_status: Literal["healthy", "degraded", "unhealthy", "not_configured"] = (
             "healthy" if healthy else "unhealthy"
         )
+        safe_q_details = None if settings.is_production else err
         components["qdrant"] = ServiceComponentHealth(
             status=qcomp_status,
             latency_ms=latency,
-            details=err,
+            details=safe_q_details,
         )
         if not healthy:
             system_status = "degraded"

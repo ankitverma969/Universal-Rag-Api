@@ -48,6 +48,11 @@ dev = [
     "mypy>=1.11.0",
     "types-passlib>=1.7.7",
 ]
+local-inference = [
+    "torch>=2.2.0",
+    "transformers>=4.40.0",
+    "huggingface-hub>=0.23.0",
+]
 
 [tool.setuptools.packages.find]
 where = ["src"]
@@ -88,6 +93,9 @@ asyncio_mode = "auto"
 asyncio_default_fixture_loop_scope = "function"
 filterwarnings = [
     "ignore::DeprecationWarning",
+]
+markers = [
+    "integration: Opt-in real-service integration tests",
 ]
 
 [tool.mypy]

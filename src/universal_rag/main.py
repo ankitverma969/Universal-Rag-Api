@@ -1,8 +1,10 @@
 """Universal RAG API Application Factory and Lifespan."""
 
+import asyncio
 import logging
 from collections.abc import AsyncGenerator
 from contextlib import asynccontextmanager
+from typing import Any
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
@@ -68,13 +70,58 @@ async def lifespan(app: FastAPI) -> AsyncGenerator[None, None]:
         batch_size=settings.LOCAL_EMBEDDING_BATCH_SIZE,
         normalize=settings.LOCAL_EMBEDDING_NORMALIZE,
         query_prefix=settings.LOCAL_EMBEDDING_QUERY_PREFIX,
+        cache_dir=settings.LOCAL_EMBEDDING_CACHE_DIR,
+        mock_mode=settings.is_testing,
+        offline=settings.LOCAL_EMBEDDING_OFFLINE,
+    )
+
+    from universal_rag.services.reranking.cross_encoder import LocalCrossEncoderReranker
+
+    app.state.reranker = LocalCrossEncoderReranker(
+        model_id=settings.RERANKING_MODEL_ID,
+        device=settings.RERANKING_DEVICE,
+        offline=settings.LOCAL_EMBEDDING_OFFLINE,
+        cache_dir=settings.LOCAL_EMBEDDING_CACHE_DIR,
+        max_candidates=settings.RERANKING_MAX_CANDIDATES,
+        fallback_to_retrieval=settings.RERANKING_FALLBACK_TO_RETRIEVAL,
         mock_mode=settings.is_testing,
     )
+
+    worker_task: asyncio.Task[Any] | None = None
+    worker_stop_event = asyncio.Event()
+
+    if settings.RUN_WORKER_IN_PROCESS and getattr(app.state, "session_factory", None) is not None:
+        from universal_rag.services.worker import IngestionWorker
+
+        in_process_worker = IngestionWorker(
+            session_factory=app.state.session_factory,
+            storage=app.state.document_storage,
+            vector_store=app.state.vector_store,
+            embedding_service=app.state.embedding_service,
+            settings=settings,
+        )
+        worker_task = asyncio.create_task(
+            in_process_worker.run_worker_loop(
+                stop_event=worker_stop_event,
+                poll_interval_seconds=settings.WORKER_POLL_INTERVAL_SECONDS,
+            )
+        )
+        logger.info("Launched in-process ingestion worker task.")
 
     yield
 
     # Clean shutdown
     logger.info("Shutting down %s...", settings.APP_NAME)
+    if worker_task is not None:
+        logger.info("Stopping in-process ingestion worker...")
+        worker_stop_event.set()
+        worker_task.cancel()
+        try:
+            await asyncio.wait_for(worker_task, timeout=5.0)
+        except (TimeoutError, asyncio.CancelledError, Exception):
+            pass
+        logger.info("In-process ingestion worker stopped.")
+
     if vector_store is not None:
         await vector_store.close()
         logger.info("Closed Qdrant client connection.")
@@ -100,7 +147,11 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     # Attach settings to application state
     app.state.settings = resolved_settings
 
-    # CORS Middleware
+    # Middlewares: Request Correlation ID, Rate Limiting, and CORS
+    from universal_rag.api.middleware import CorrelationIdMiddleware, InMemoryRateLimiterMiddleware
+
+    app.add_middleware(CorrelationIdMiddleware)
+    app.add_middleware(InMemoryRateLimiterMiddleware)
     app.add_middleware(
         CORSMiddleware,
         allow_origins=resolved_settings.ALLOWED_CORS_ORIGINS,

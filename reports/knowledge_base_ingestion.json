@@ -1,0 +1,80 @@
+{
+  "timestamp_utc": "2026-11-05T11:50:44.619774+00:00",
+  "knowledge_base_id": "f09d2878-d7ea-49f2-b715-2b8bb8a5be7d",
+  "knowledge_base_slug": "real-kb-tk-ip",
+  "qdrant_collection": "kb_f09d2878d7ea_real_kb_tk_ip",
+  "dataset_id": "0f1343d6-521e-400f-84f0-4fdfbfadba43",
+  "dataset_slug": "tk-ip-biodiversity",
+  "embedding_model": "Qwen/Qwen3-Embedding-0.6B",
+  "embedding_dimension": 1024,
+  "total_documents_ingested": 4,
+  "total_chunks_created": 402,
+  "total_duration_seconds": 2256.57,
+  "avg_throughput_chunks_per_sec": 0.18,
+  "qdrant_points_count": 402,
+  "postgresql_documents_count": 4,
+  "postgresql_jobs_count": 5,
+  "documents": [
+    {
+      "filename": "02_WIPO_Treaty-GRATK-2024.pdf",
+      "document_id": "6ba8fc2a-c5ea-48b6-9a8f-9a9206e08783",
+      "job_id": "ff94714d-d4ce-4588-a4e7-c0ad0761953e",
+      "file_size_bytes": 278276,
+      "success": true,
+      "document_status": "indexed",
+      "job_status": "completed",
+      "chunk_count": 55,
+      "version": 1,
+      "duration_seconds": 272.4,
+      "throughput_chunks_per_sec": 0.2
+    },
+    {
+      "filename": "12_India_ABS-Regulations-2014-NBA.pdf",
+      "document_id": "fe2c153a-ca68-46dc-9a8d-21ed0732bf99",
+      "job_id": "8b24ec9e-25cd-4705-9ccc-dca3316ca546",
+      "file_size_bytes": 57057,
+      "success": true,
+      "document_status": "indexed",
+      "job_status": "completed",
+      "chunk_count": 82,
+      "version": 1,
+      "duration_seconds": 428.08,
+      "throughput_chunks_per_sec": 0.19
+    },
+    {
+      "filename": "29_India_Biological-Diversity-Amendment-Act-2023-Gazette.pdf",
+      "document_id": "6eb0c907-2476-4ef5-9fca-3f600b6f25dd",
+      "job_id": "56773f2d-9efa-4a96-bc7b-8a8082bbc6ac",
+      "file_size_bytes": 217544,
+      "success": true,
+      "document_status": "indexed",
+      "job_status": "completed",
+      "chunk_count": 116,
+      "version": 1,
+      "duration_seconds": 714.92,
+      "throughput_chunks_per_sec": 0.16
+    },
+    {
+      "filename": "30_CBD_Nagoya-Protocol-Full-Text.pdf",
+      "document_id": "c92faf95-5eea-437b-84e0-c3a55a4eb678",
+      "job_id": "60c5bb62-c5df-4279-8870-403a0e768e70",
+      "file_size_bytes": 502368,
+      "success": true,
+      "document_status": "indexed",
+      "job_status": "completed",
+      "chunk_count": 149,
+      "version": 1,
+      "duration_seconds": 623.39,
+      "throughput_chunks_per_sec": 0.24
+    }
+  ],
+  "idempotence_test": {
+    "target_file": "02_WIPO_Treaty-GRATK-2024.pdf",
+    "document_id": "6ba8fc2a-c5ea-48b6-9a8f-9a9206e08783",
+    "job_id": "008b9e73-d21b-41a0-8096-8423b92e169f",
+    "success": true,
+    "new_version": 2,
+    "status": "indexed",
+    "idempotence_verified": true
+  }
+}

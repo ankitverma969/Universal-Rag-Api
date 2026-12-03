@@ -4,7 +4,7 @@ import uuid
 from collections.abc import Sequence
 from typing import Any
 
-from sqlalchemy import func, select, update
+from sqlalchemy import func, or_, select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from universal_rag.db.models.document import Document
@@ -81,3 +81,64 @@ class DocumentRepository(BaseRepository[Document]):
         )
         result = await self.session.execute(stmt)
         return result.scalar_one_or_none()
+
+    async def activate_version(
+        self,
+        document_id: uuid.UUID,
+        version: int,
+        file_path: str,
+        chunk_count: int,
+        file_size_bytes: int | None = None,
+        content_type: str | None = None,
+        metadata_payload: dict[str, Any] | None = None,
+    ) -> Document | None:
+        """Atomically promote newly indexed target version to active version."""
+        from universal_rag.db.models.document import DocumentStatus
+
+        values: dict[str, Any] = {
+            "version": version,
+            "file_path": file_path,
+            "chunk_count": chunk_count,
+            "status": DocumentStatus.INDEXED,
+            "error_message": None,
+        }
+        if file_size_bytes is not None:
+            values["file_size_bytes"] = file_size_bytes
+        if content_type is not None:
+            values["content_type"] = content_type
+        if metadata_payload is not None:
+            values["metadata_payload"] = metadata_payload
+
+        stmt = (
+            update(Document)
+            .where(
+                Document.id == document_id,
+                or_(
+                    Document.version < version,
+                    Document.version.is_(None),
+                    (Document.version == version) & (Document.status != DocumentStatus.INDEXED),
+                ),
+            )
+            .values(**values)
+            .returning(Document)
+        )
+        result = await self.session.execute(stmt)
+        return result.scalar_one_or_none()
+
+    async def find_documents_with_pending_cleanup(self, limit: int = 20) -> Sequence[Document]:
+        """Fetch documents having recorded pending cleanups that require reconciliation."""
+        stmt = (
+            select(Document)
+            .where(Document.metadata_payload.is_not(None))
+            .order_by(Document.updated_at.desc())
+            .limit(limit * 3)
+        )
+        result = await self.session.execute(stmt)
+        docs = result.scalars().all()
+        matching = [
+            d
+            for d in docs
+            if isinstance(d.metadata_payload, dict)
+            and bool(d.metadata_payload.get("pending_cleanup"))
+        ]
+        return matching[:limit]

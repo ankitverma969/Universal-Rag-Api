@@ -1,0 +1,2443 @@
+{
+  "timestamp_utc": "2026-11-05T13:23:11.265779+00:00",
+  "knowledge_base_id": "f09d2878-d7ea-49f2-b715-2b8bb8a5be7d",
+  "total_queries_evaluated": 11,
+  "positive_queries": 10,
+  "negative_queries": 1,
+  "configurations": [
+    {
+      "config_id": "dense_only",
+      "config_name": "Dense Only (Qwen 1024-dim)",
+      "recall_at_1": 0.8,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "precision_at_3": 0.9333,
+      "mrr": 0.9,
+      "ndcg_at_3": 0.9224,
+      "ndcg_at_5": 0.9454,
+      "avg_latency_ms": 2730.01,
+      "p95_latency_ms": 4069.16
+    },
+    {
+      "config_id": "sparse_only",
+      "config_name": "Sparse Only (BM25 Lexical)",
+      "recall_at_1": 0.7,
+      "recall_at_3": 0.8,
+      "recall_at_5": 0.8,
+      "precision_at_3": 0.5333,
+      "mrr": 0.75,
+      "ndcg_at_3": 0.6775,
+      "ndcg_at_5": 0.7423,
+      "avg_latency_ms": 1562.52,
+      "p95_latency_ms": 1772.64
+    },
+    {
+      "config_id": "hybrid",
+      "config_name": "Hybrid (Dense + Sparse RRF)",
+      "recall_at_1": 0.8,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "precision_at_3": 0.8333,
+      "mrr": 0.9,
+      "ndcg_at_3": 0.8173,
+      "ndcg_at_5": 0.9168,
+      "avg_latency_ms": 5074.95,
+      "p95_latency_ms": 9958.89
+    },
+    {
+      "config_id": "dense_rerank",
+      "config_name": "Dense + Qwen Reranker",
+      "recall_at_1": 0.9,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "precision_at_3": 0.9,
+      "mrr": 0.9333,
+      "ndcg_at_3": 0.901,
+      "ndcg_at_5": 0.9448,
+      "avg_latency_ms": 73128.43,
+      "p95_latency_ms": 93448.82
+    },
+    {
+      "config_id": "hybrid_rerank",
+      "config_name": "Hybrid + Qwen Reranker",
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "precision_at_3": 0.9,
+      "mrr": 1.0,
+      "ndcg_at_3": 0.9112,
+      "ndcg_at_5": 0.9695,
+      "avg_latency_ms": 118324.44,
+      "p95_latency_ms": 205230.59
+    },
+    {
+      "config_id": "hybrid_rerank_mmr",
+      "config_name": "Hybrid + Qwen Reranker + MMR",
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "precision_at_3": 0.9,
+      "mrr": 1.0,
+      "ndcg_at_3": 0.9112,
+      "ndcg_at_5": 0.9695,
+      "avg_latency_ms": 205150.93,
+      "p95_latency_ms": 827709.78
+    }
+  ],
+  "details": [
+    {
+      "config_id": "dense_only",
+      "config_name": "Dense Only (Qwen 1024-dim)",
+      "queries": [
+        {
+          "query_id": "Q01_EN_WIPO",
+          "category": "English Legal/Treaty",
+          "query_text": "What are the mandatory disclosure obligations for patent applications based on genetic resources under the WIPO 2024 treaty?",
+          "expected": "02_WIPO_Treaty-GRATK-2024.pdf",
+          "hit_top1": true,
+          "hit_top3": true,
+          "hit_top5": true,
+          "precision_at_3": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_3": 1.0,
+          "latency_ms": 3939.6,
+          "top_retrieved": [
+            {
+              "rank": 1,
+              "filename": "02_WIPO_Treaty-GRATK-2024.pdf",
+              "page_number": 6,
+              "score": 0.8077,
+              "chunk_preview": "genetic resources, to comply with any formality requirements  related to such disclosure requirement either upon filing of the international"
+            },
+            {
+              "rank": 2,
+              "filename": "02_WIPO_Treaty-GRATK-2024.pdf",
+              "page_number": 4,
+              "score": 0.8076,
+              "chunk_preview": "3.4  Contracting Parties shall provide guidance to patent applicants on how to meet the  disclosure requirement as well as an opportunity fo"
+            },
+            {
+              "rank": 3,
+              "filename": "02_WIPO_Treaty-GRATK-2024.pdf",
+              "page_number": 4,
+              "score": 0.7958,
+              "chunk_preview": "GRATK/DC/7  page 4  ARTICLE 3  DISCLOSURE REQUIREMENT  3.1 Where the claimed invention in a patent application is based on genetic resources"
+            }
+          ]
+        },
+        {
+          "query_id": "Q02_EN_NBA",
+          "category": "English Statutory/Regulations",
+          "query_text": "What is the benefit sharing percentage formula under NBA 2014 Regulations for commercial utilization?",
+          "expected": "12_India_ABS-Regulations-2014-NBA.pdf",
+          "hit_top1": true,
+          "hit_top3": true,
+          "hit_top5": true,
+          "precision_at_3": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_3": 1.0,
+          "latency_ms": 2227.98,
+          "top_retrieved": [
+            {
+              "rank": 1,
+              "filename": "12_India_ABS-Regulations-2014-NBA.pdf",
+              "page_number": 11,
+              "score": 0.7887,
+              "chunk_preview": "Fair and equitable benefit sharing options The following options, either one or more, may be applied in accordance with mutually agreed term"
+            },
+            {
+              "rank": 2,
+              "filename": "12_India_ABS-Regulations-2014-NBA.pdf",
+              "page_number": 3,
+              "score": 0.7811,
+              "chunk_preview": "knowledge of the applicant, of the results of  research.  (2) The NBA shall, on being satisfied with the application under sub-regulation (1"
+            },
+            {
+              "rank": 3,
+              "filename": "12_India_ABS-Regulations-2014-NBA.pdf",
+              "page_number": 1,
+              "score": 0.7807,
+              "chunk_preview": "(2) The NBA or the SBB, as the case may be, shall, on being satisfied with the application under sub-regulation (1), enter into a benefit sh"
+            }
+          ]
+        },
+        {
+          "query_id": "Q03_EN_BD_ACT",
+          "category": "English Statutory/Amendment",
+          "query_text": "How does the Biological Diversity Amendment Act 2023 exempt registered AYUSH practitioners and codified traditional knowledge?",
+          "expected": "29_India_Biological-Diversity-Amendment-Act-2023-Gazette.pdf",
+          "hit_top1": true,
+          "hit_top3": true,
+          "hit_top5": true,
+          "precision_at_3": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_3": 1.0,
+          "latency_ms": 2315.45,
+          "top_retrieved": [
+            {
+              "rank": 1,
+              "filename": "29_India_Biological-Diversity-Amendment-Act-2023-Gazette.pdf",
+              "page_number": 6,
+              "score": 0.7759,
+              "chunk_preview": "16.  In section 18 of the principal Act,\u2014 (a) for sub-sections (1) and (2), the following sub-sections shall be substituted, namely:\u2014 \"(1) T"
+            },
+            {
+              "rank": 2,
+              "filename": "29_India_Biological-Diversity-Amendment-Act-2023-Gazette.pdf",
+              "page_number": 2,
+              "score": 0.774,
+              "chunk_preview": "codified traditional knowledge only for Indians) and information relating to the use of such biological resources, innovations and practices"
+            },
+            {
+              "rank": 3,
+              "filename": "29_India_Biological-Diversity-Amendment-Act-2023-Gazette.pdf",
+              "page_number": 10,
+              "score": 0.7721,
+              "chunk_preview": "Biodiversity Boards to undertake measures for conservation and sustainable use of biological diversity or traditional knowledge associated t"
+            }
+          ]
+        },
+        {
+          "query_id": "Q04_EN_NAGOYA",
+          "category": "English International Protocol",
+          "query_text": "What are the requirements for prior informed consent and mutually agreed terms under the Nagoya Protocol?",
+          "expected": "30_CBD_Nagoya-Protocol-Full-Text.pdf",
+          "hit_top1": true,
+          "hit_top3": true,
+          "hit_top5": true,
+          "precision_at_3": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_3": 1.0,
+          "latency_ms": 2229.81,
+          "top_retrieved": [
+            {
+              "rank": 1,
+              "filename": "30_CBD_Nagoya-Protocol-Full-Text.pdf",
+              "page_number": 8,
+              "score": 0.7794,
+              "chunk_preview": "The national focal point shall make information available as follows:  (a) For applicants seeking access to genetic resources, information o"
+            },
+            {
+              "rank": 2,
+              "filename": "30_CBD_Nagoya-Protocol-Full-Text.pdf",
+              "page_number": 8,
+              "score": 0.7717,
+              "chunk_preview": "The information shall include:  (a)  Legislative, administrative and policy measures on access and  benefit-sharing;  (b)  Information on th"
+            },
+            {
+              "rank": 3,
+              "filename": "30_CBD_Nagoya-Protocol-Full-Text.pdf",
+              "page_number": 6,
+              "score": 0.7711,
+              "chunk_preview": "3.  Pursuant to paragraph 1 above, each Party requiring prior informed consent shall  take the necessary legislative, administrative or poli"
+            }
+          ]
+        },
+        {
+          "query_id": "Q05_TECH_WIPO_ART3",
+          "category": "Technical Exact/Article",
+          "query_text": "Article 3 of WIPO GRATK Treaty country of origin disclosure",
+          "expected": "02_WIPO_Treaty-GRATK-2024.pdf",
+          "hit_top1": false,
+          "hit_top3": true,
+          "hit_top5": true,
+          "precision_at_3": 0.6667,
+          "reciprocal_rank": 0.5,
+          "ndcg_at_3": 0.5307,
+          "latency_ms": 2116.89,
+          "top_retrieved": [
+            {
+              "rank": 1,
+              "filename": "30_CBD_Nagoya-Protocol-Full-Text.pdf",
+              "page_number": 9,
+              "score": 0.7677,
+              "chunk_preview": "resources to provide the information specified in the above paragraph  at a designated checkpoint."
+            },
+            {
+              "rank": 2,
+              "filename": "02_WIPO_Treaty-GRATK-2024.pdf",
+              "page_number": 4,
+              "score": 0.7531,
+              "chunk_preview": "For  greater certainty, Article 3.2(a) will be implemented without having any effect on the scope of the disclosure  requirement in Article "
+            },
+            {
+              "rank": 3,
+              "filename": "02_WIPO_Treaty-GRATK-2024.pdf",
+              "page_number": 4,
+              "score": 0.7468,
+              "chunk_preview": "2 Agreed Statement:  In cases where there is more than one country of origin, the applicant shall disclose the country  of origin from which"
+            }
+          ]
+        },
+        {
+          "query_id": "Q06_TECH_NBA_FORM1",
+          "category": "Technical Exact/Regulation",
+          "query_text": "Regulation 2 and Form I application to National Biodiversity Authority",
+          "expected": "12_India_ABS-Regulations-2014-NBA.pdf",
+          "hit_top1": false,
+          "hit_top3": true,
+          "hit_top5": true,
+          "precision_at_3": 0.6667,
+          "reciprocal_rank": 0.5,
+          "ndcg_at_3": 0.6934,
+          "latency_ms": 2372.72,
+          "top_retrieved": [
+            {
+              "rank": 1,
+              "filename": "30_CBD_Nagoya-Protocol-Full-Text.pdf",
+              "page_number": 9,
+              "score": 0.7673,
+              "chunk_preview": "resources to provide the information specified in the above paragraph  at a designated checkpoint."
+            },
+            {
+              "rank": 2,
+              "filename": "12_India_ABS-Regulations-2014-NBA.pdf",
+              "page_number": 6,
+              "score": 0.7532,
+              "chunk_preview": "and sustainable use of biological resources and to promote livelihoods of the local people from where the biological resources are accessed."
+            },
+            {
+              "rank": 3,
+              "filename": "12_India_ABS-Regulations-2014-NBA.pdf",
+              "page_number": 7,
+              "score": 0.7461,
+              "chunk_preview": "Note: Application forms for access to biological resources and/ or associated knowledge, guidelines for filling them and form of agreements,"
+            }
+          ]
+        },
+        {
+          "query_id": "Q07_HI_NAGOYA",
+          "category": "Hindi (Devanagari)",
+          "query_text": "\u0928\u093e\u0917\u094b\u092f\u093e \u092a\u094d\u0930\u094b\u091f\u094b\u0915\u0949\u0932 \u0915\u0947 \u0924\u0939\u0924 \u0906\u0928\u0941\u0935\u0902\u0936\u093f\u0915 \u0938\u0902\u0938\u093e\u0927\u0928\u094b\u0902 \u0915\u0947 \u0909\u092a\u092f\u094b\u0917 \u0914\u0930 \u0932\u093e\u092d \u0938\u093e\u091d\u093e\u0915\u0930\u0923 \u0915\u0947 \u0915\u094d\u092f\u093e \u0928\u093f\u092f\u092e \u0939\u0948\u0902?",
+          "expected": "30_CBD_Nagoya-Protocol-Full-Text.pdf",
+          "hit_top1": true,
+          "hit_top3": true,
+          "hit_top5": true,
+          "precision_at_3": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_3": 1.0,
+          "latency_ms": 3840.03,
+          "top_retrieved": [
+            {
+              "rank": 1,
+              "filename": "30_CBD_Nagoya-Protocol-Full-Text.pdf",
+              "page_number": 6,
+              "score": 0.8197,
+              "chunk_preview": "6 Nagoya Protocol on Access and Benefit-sharing 7 Nagoya Protocol on Access and Benefit-sharing genetic resources where they have the establ"
+            },
+            {
+              "rank": 2,
+              "filename": "30_CBD_Nagoya-Protocol-Full-Text.pdf",
+              "page_number": 9,
+              "score": 0.8182,
+              "chunk_preview": "12 Nagoya Protocol on Access and Benefit-sharing 13 Nagoya Protocol on Access and Benefit-sharing Article 17 MONITORING THE UTILIZATION OF G"
+            },
+            {
+              "rank": 3,
+              "filename": "30_CBD_Nagoya-Protocol-Full-Text.pdf",
+              "page_number": 3,
+              "score": 0.8062,
+              "chunk_preview": "Summary: \u201cTh  is booklet contains the text and annex of the Nagoya Protocol on Access to Genetic  Resources and the Fair and Equitable Shari"
+            }
+          ]
+        },
+        {
+          "query_id": "Q08_HI_AYUSH",
+          "category": "Hindi (Devanagari)",
+          "query_text": "\u092d\u093e\u0930\u0924\u0940\u092f \u091c\u0948\u0935\u093f\u0915 \u0935\u093f\u0935\u093f\u0927\u0924\u093e \u0938\u0902\u0936\u094b\u0927\u0928 \u0905\u0927\u093f\u0928\u093f\u092f\u092e \u0968\u0966\u0968\u0969 \u092e\u0947\u0902 \u0906\u092f\u0941\u0937 \u091a\u093f\u0915\u093f\u0924\u094d\u0938\u0915\u094b\u0902 \u0915\u094b \u0915\u094d\u092f\u093e \u091b\u0942\u091f \u0926\u0940 \u0917\u0908 \u0939\u0948?",
+          "expected": "29_India_Biological-Diversity-Amendment-Act-2023-Gazette.pdf",
+          "hit_top1": true,
+          "hit_top3": true,
+          "hit_top5": true,
+          "precision_at_3": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_3": 1.0,
+          "latency_ms": 4069.16,
+          "top_retrieved": [
+            {
+              "rank": 1,
+              "filename": "29_India_Biological-Diversity-Amendment-Act-2023-Gazette.pdf",
+              "page_number": 5,
+              "score": 0.8004,
+              "chunk_preview": "Welfare; (iii ) Ayurveda, Unani, Siddha, Sowa Rigpa, Yoga and Naturopathy and Homoeopathy; (iv) Biotechnology; (v) Environment and Climate C"
+            },
+            {
+              "rank": 2,
+              "filename": "29_India_Biological-Diversity-Amendment-Act-2023-Gazette.pdf",
+              "page_number": 8,
+              "score": 0.7742,
+              "chunk_preview": "8 THE GAZETTE OF INDIA EXTRAORDINARY [PART II\u2014 and knowledge relating thereto in accordance with mutually agreed terms and conditions betwee"
+            },
+            {
+              "rank": 3,
+              "filename": "29_India_Biological-Diversity-Amendment-Act-2023-Gazette.pdf",
+              "page_number": 1,
+              "score": 0.7732,
+              "chunk_preview": "THE BIOLOGICAL DIVERSITY (AMENDMENT) ACT, 2023 NO.  10 OF 2023 [3rd August, 2023.] An Act further to amend the Biological Diversity Act, 200"
+            }
+          ]
+        },
+        {
+          "query_id": "Q09_HINGLISH_WIPO",
+          "category": "Hinglish Multilingual",
+          "query_text": "Patent file karte waqt genetic resources aur traditional knowledge ka source disclose karna kyu zaroori hai?",
+          "expected": "02_WIPO_Treaty-GRATK-2024.pdf",
+          "hit_top1": true,
+          "hit_top3": true,
+          "hit_top5": true,
+          "precision_at_3": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_3": 1.0,
+          "latency_ms": 2368.16,
+          "top_retrieved": [
+            {
+              "rank": 1,
+              "filename": "02_WIPO_Treaty-GRATK-2024.pdf",
+              "page_number": 3,
+              "score": 0.8189,
+              "chunk_preview": "\u201cSource of traditional knowledge associated with genetic resources\u201d means any source  from which the applicant has obtained the traditional "
+            },
+            {
+              "rank": 2,
+              "filename": "02_WIPO_Treaty-GRATK-2024.pdf",
+              "page_number": 2,
+              "score": 0.8156,
+              "chunk_preview": "Recognizing the potential role of the patent system in contributing to the protection of genetic  resources and traditional knowledge associ"
+            },
+            {
+              "rank": 3,
+              "filename": "02_WIPO_Treaty-GRATK-2024.pdf",
+              "page_number": 2,
+              "score": 0.8099,
+              "chunk_preview": "Emphasizing the importance of patent offices having access to appropriate information on  genetic resources and traditional knowledge associ"
+            }
+          ]
+        },
+        {
+          "query_id": "Q10_HINGLISH_NBA",
+          "category": "Hinglish Multilingual",
+          "query_text": "NBA regulations 2014 ke according benefit sharing kitne percent pay karna hota hai?",
+          "expected": "12_India_ABS-Regulations-2014-NBA.pdf",
+          "hit_top1": true,
+          "hit_top3": true,
+          "hit_top5": true,
+          "precision_at_3": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_3": 1.0,
+          "latency_ms": 2382.78,
+          "top_retrieved": [
+            {
+              "rank": 1,
+              "filename": "12_India_ABS-Regulations-2014-NBA.pdf",
+              "page_number": 11,
+              "score": 0.808,
+              "chunk_preview": "Fair and equitable benefit sharing options The following options, either one or more, may be applied in accordance with mutually agreed term"
+            },
+            {
+              "rank": 2,
+              "filename": "12_India_ABS-Regulations-2014-NBA.pdf",
+              "page_number": 3,
+              "score": 0.7965,
+              "chunk_preview": "knowledge of the applicant, of the results of  research.  (2) The NBA shall, on being satisfied with the application under sub-regulation (1"
+            },
+            {
+              "rank": 3,
+              "filename": "12_India_ABS-Regulations-2014-NBA.pdf",
+              "page_number": 1,
+              "score": 0.7954,
+              "chunk_preview": "(2) The NBA or the SBB, as the case may be, shall, on being satisfied with the application under sub-regulation (1), enter into a benefit sh"
+            }
+          ]
+        },
+        {
+          "query_id": "Q11_NEG_DISTRACTOR",
+          "category": "Negative Distractor",
+          "query_text": "What are the regulations for semiconductor wafer manufacturing in Texas cleanroom facilities?",
+          "expected": "NONE (Negative Distractor)",
+          "latency_ms": 2167.58,
+          "max_distractor_score": 0.7287,
+          "top_retrieved": [
+            {
+              "rank": 1,
+              "filename": "30_CBD_Nagoya-Protocol-Full-Text.pdf",
+              "page_number": 9,
+              "score": 0.7287,
+              "chunk_preview": "resources to provide the information specified in the above paragraph  at a designated checkpoint."
+            },
+            {
+              "rank": 2,
+              "filename": "12_India_ABS-Regulations-2014-NBA.pdf",
+              "page_number": 6,
+              "score": 0.7137,
+              "chunk_preview": "and sustainable use of biological resources and to promote livelihoods of the local people from where the biological resources are accessed."
+            },
+            {
+              "rank": 3,
+              "filename": "30_CBD_Nagoya-Protocol-Full-Text.pdf",
+              "page_number": 9,
+              "score": 0.697,
+              "chunk_preview": "should have functions relevant to  implementation of this subparagraph (a).  They should be relevant to  the utilization of genetic resource"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "config_id": "sparse_only",
+      "config_name": "Sparse Only (BM25 Lexical)",
+      "queries": [
+        {
+          "query_id": "Q01_EN_WIPO",
+          "category": "English Legal/Treaty",
+          "query_text": "What are the mandatory disclosure obligations for patent applications based on genetic resources under the WIPO 2024 treaty?",
+          "expected": "02_WIPO_Treaty-GRATK-2024.pdf",
+          "hit_top1": false,
+          "hit_top3": false,
+          "hit_top5": false,
+          "precision_at_3": 0.0,
+          "reciprocal_rank": 0.0,
+          "ndcg_at_3": 0.0,
+          "latency_ms": 1703.55,
+          "top_retrieved": [
+            {
+              "rank": 1,
+              "filename": "30_CBD_Nagoya-Protocol-Full-Text.pdf",
+              "page_number": 6,
+              "score": 7.2733,
+              "chunk_preview": "Such  sharing shall be upon mutually agreed terms.  2.  Each Party shall take legislative, administrative or policy measures, as  appropriat"
+            },
+            {
+              "rank": 2,
+              "filename": "12_India_ABS-Regulations-2014-NBA.pdf",
+              "page_number": 7,
+              "score": 4.4116,
+              "chunk_preview": "(11) Based on any complaint or suo moto, the NBA may withdraw the approval granted for access and revoke the written agreement on the ground"
+            },
+            {
+              "rank": 3,
+              "filename": "30_CBD_Nagoya-Protocol-Full-Text.pdf",
+              "page_number": 6,
+              "score": 4.0195,
+              "chunk_preview": "informed consent or approval and  involvement of indigenous and local communities for access to genetic  resources; and (g) Establish clear "
+            }
+          ]
+        },
+        {
+          "query_id": "Q02_EN_NBA",
+          "category": "English Statutory/Regulations",
+          "query_text": "What is the benefit sharing percentage formula under NBA 2014 Regulations for commercial utilization?",
+          "expected": "12_India_ABS-Regulations-2014-NBA.pdf",
+          "hit_top1": true,
+          "hit_top3": true,
+          "hit_top5": true,
+          "precision_at_3": 0.6667,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_3": 0.7654,
+          "latency_ms": 1443.4,
+          "top_retrieved": [
+            {
+              "rank": 1,
+              "filename": "12_India_ABS-Regulations-2014-NBA.pdf",
+              "page_number": 1,
+              "score": 10.072,
+              "chunk_preview": "the applicant.  2..  Procedure for access to biological resources, for commercial utilization or for bio-survey and bio- utilization for com"
+            },
+            {
+              "rank": 2,
+              "filename": "12_India_ABS-Regulations-2014-NBA.pdf",
+              "page_number": 1,
+              "score": 8.1639,
+              "chunk_preview": "(2) The NBA shall, on being satisfied with the application under sub-regulation (1), enter into a benefit sharing agreement with the applica"
+            },
+            {
+              "rank": 3,
+              "filename": "29_India_Biological-Diversity-Amendment-Act-2023-Gazette.pdf",
+              "page_number": 7,
+              "score": 7.9652,
+              "chunk_preview": "SEC.  1] THE GAZETTE OF INDIA EXTRAORDINARY 7 (b) after sub-section (3), the following sub-section shall be inserted, namely:\u2014 \"(3A) The Nat"
+            }
+          ]
+        },
+        {
+          "query_id": "Q03_EN_BD_ACT",
+          "category": "English Statutory/Amendment",
+          "query_text": "How does the Biological Diversity Amendment Act 2023 exempt registered AYUSH practitioners and codified traditional knowledge?",
+          "expected": "29_India_Biological-Diversity-Amendment-Act-2023-Gazette.pdf",
+          "hit_top1": true,
+          "hit_top3": true,
+          "hit_top5": true,
+          "precision_at_3": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_3": 1.0,
+          "latency_ms": 1411.62,
+          "top_retrieved": [
+            {
+              "rank": 1,
+              "filename": "29_India_Biological-Diversity-Amendment-Act-2023-Gazette.pdf",
+              "page_number": 3,
+              "score": 8.8956,
+              "chunk_preview": "No person or entity shall share or transfer any result of the research on any biological resource occurring in, or obtained or accessed from"
+            },
+            {
+              "rank": 2,
+              "filename": "29_India_Biological-Diversity-Amendment-Act-2023-Gazette.pdf",
+              "page_number": 4,
+              "score": 8.6772,
+              "chunk_preview": "(1) No person, other than the person covered under sub-section (2) of section 3, shall access any biological resource and its associated kno"
+            },
+            {
+              "rank": 3,
+              "filename": "29_India_Biological-Diversity-Amendment-Act-2023-Gazette.pdf",
+              "page_number": 7,
+              "score": 7.4495,
+              "chunk_preview": "this section.\".  18.  In section 20 of the principal Act,\u2014 (i) in the marginal heading, for the words \"biological resource or knowledge\", th"
+            }
+          ]
+        },
+        {
+          "query_id": "Q04_EN_NAGOYA",
+          "category": "English International Protocol",
+          "query_text": "What are the requirements for prior informed consent and mutually agreed terms under the Nagoya Protocol?",
+          "expected": "30_CBD_Nagoya-Protocol-Full-Text.pdf",
+          "hit_top1": true,
+          "hit_top3": true,
+          "hit_top5": true,
+          "precision_at_3": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_3": 1.0,
+          "latency_ms": 1629.88,
+          "top_retrieved": [
+            {
+              "rank": 1,
+              "filename": "30_CBD_Nagoya-Protocol-Full-Text.pdf",
+              "page_number": 6,
+              "score": 20.5711,
+              "chunk_preview": "informed consent or approval and  involvement of indigenous and local communities for access to genetic  resources; and (g) Establish clear "
+            },
+            {
+              "rank": 2,
+              "filename": "30_CBD_Nagoya-Protocol-Full-Text.pdf",
+              "page_number": 6,
+              "score": 11.037,
+              "chunk_preview": "Such  sharing shall be upon mutually agreed terms.  2.  Each Party shall take legislative, administrative or policy measures, as  appropriat"
+            },
+            {
+              "rank": 3,
+              "filename": "30_CBD_Nagoya-Protocol-Full-Text.pdf",
+              "page_number": 11,
+              "score": 7.9559,
+              "chunk_preview": "In support of the implementation of this Protocol, capacity-building and  development may address, inter alia, the following key areas:  (a)"
+            }
+          ]
+        },
+        {
+          "query_id": "Q05_TECH_WIPO_ART3",
+          "category": "Technical Exact/Article",
+          "query_text": "Article 3 of WIPO GRATK Treaty country of origin disclosure",
+          "expected": "02_WIPO_Treaty-GRATK-2024.pdf",
+          "hit_top1": true,
+          "hit_top3": true,
+          "hit_top5": true,
+          "precision_at_3": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_3": 1.0,
+          "latency_ms": 1772.64,
+          "top_retrieved": [
+            {
+              "rank": 1,
+              "filename": "02_WIPO_Treaty-GRATK-2024.pdf",
+              "page_number": 5,
+              "score": 10.1532,
+              "chunk_preview": "GRATK/DC/7  page 5  ARTICLE 5  SANCTIONS AND REMEDIES  5.1 Each Contracting Party shall put in place appropriate, effective and proportionat"
+            },
+            {
+              "rank": 2,
+              "filename": "02_WIPO_Treaty-GRATK-2024.pdf",
+              "page_number": 9,
+              "score": 5.7463,
+              "chunk_preview": "15.2 Proposals for the amendment of the Articles referred to in Article 15.1 may be initiated by  any of the Contracting Parties or by the D"
+            },
+            {
+              "rank": 3,
+              "filename": "02_WIPO_Treaty-GRATK-2024.pdf",
+              "page_number": 4,
+              "score": 2.633,
+              "chunk_preview": "(b) in cases where the information in Article 3.2(a) is not known to the applicant, or  where Article 3.2(a) does not apply, the source of t"
+            }
+          ]
+        },
+        {
+          "query_id": "Q06_TECH_NBA_FORM1",
+          "category": "Technical Exact/Regulation",
+          "query_text": "Regulation 2 and Form I application to National Biodiversity Authority",
+          "expected": "12_India_ABS-Regulations-2014-NBA.pdf",
+          "hit_top1": true,
+          "hit_top3": true,
+          "hit_top5": true,
+          "precision_at_3": 0.3333,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_3": 0.6131,
+          "latency_ms": 1487.16,
+          "top_retrieved": [
+            {
+              "rank": 1,
+              "filename": "12_India_ABS-Regulations-2014-NBA.pdf",
+              "page_number": 5,
+              "score": 11.0197,
+              "chunk_preview": "(2) Any Government Institution which intend to send biological resources to carry out certain urgent studies to avert emergencies like epide"
+            },
+            {
+              "rank": 2,
+              "filename": "29_India_Biological-Diversity-Amendment-Act-2023-Gazette.pdf",
+              "page_number": 7,
+              "score": 7.3449,
+              "chunk_preview": "SEC.  1] THE GAZETTE OF INDIA EXTRAORDINARY 7 (b) after sub-section (3), the following sub-section shall be inserted, namely:\u2014 \"(3A) The Nat"
+            },
+            {
+              "rank": 3,
+              "filename": "29_India_Biological-Diversity-Amendment-Act-2023-Gazette.pdf",
+              "page_number": 10,
+              "score": 7.328,
+              "chunk_preview": "strategies, plans and programmes.  (2) The State Government shall, as far as practicable, wherever it deems appropriate, integrate the conse"
+            }
+          ]
+        },
+        {
+          "query_id": "Q07_HI_NAGOYA",
+          "category": "Hindi (Devanagari)",
+          "query_text": "\u0928\u093e\u0917\u094b\u092f\u093e \u092a\u094d\u0930\u094b\u091f\u094b\u0915\u0949\u0932 \u0915\u0947 \u0924\u0939\u0924 \u0906\u0928\u0941\u0935\u0902\u0936\u093f\u0915 \u0938\u0902\u0938\u093e\u0927\u0928\u094b\u0902 \u0915\u0947 \u0909\u092a\u092f\u094b\u0917 \u0914\u0930 \u0932\u093e\u092d \u0938\u093e\u091d\u093e\u0915\u0930\u0923 \u0915\u0947 \u0915\u094d\u092f\u093e \u0928\u093f\u092f\u092e \u0939\u0948\u0902?",
+          "expected": "30_CBD_Nagoya-Protocol-Full-Text.pdf",
+          "hit_top1": false,
+          "hit_top3": false,
+          "hit_top5": false,
+          "precision_at_3": 0.0,
+          "reciprocal_rank": 0.0,
+          "ndcg_at_3": 0.0,
+          "latency_ms": 1516.43,
+          "top_retrieved": [
+            {
+              "rank": 1,
+              "filename": "29_India_Biological-Diversity-Amendment-Act-2023-Gazette.pdf",
+              "page_number": 1,
+              "score": 9.6001,
+              "chunk_preview": "13] NEW DELHI, THURSDAY, AUGUST 3, 2023/SRAVANA 12, 1945 (SAKA) bl Hkkx esa fHkUu i`\"B la[;k nh tkrh gS ftlls fd ;g vyx ladyu ds :i esa j[kk"
+            }
+          ]
+        },
+        {
+          "query_id": "Q08_HI_AYUSH",
+          "category": "Hindi (Devanagari)",
+          "query_text": "\u092d\u093e\u0930\u0924\u0940\u092f \u091c\u0948\u0935\u093f\u0915 \u0935\u093f\u0935\u093f\u0927\u0924\u093e \u0938\u0902\u0936\u094b\u0927\u0928 \u0905\u0927\u093f\u0928\u093f\u092f\u092e \u0968\u0966\u0968\u0969 \u092e\u0947\u0902 \u0906\u092f\u0941\u0937 \u091a\u093f\u0915\u093f\u0924\u094d\u0938\u0915\u094b\u0902 \u0915\u094b \u0915\u094d\u092f\u093e \u091b\u0942\u091f \u0926\u0940 \u0917\u0908 \u0939\u0948?",
+          "expected": "29_India_Biological-Diversity-Amendment-Act-2023-Gazette.pdf",
+          "hit_top1": true,
+          "hit_top3": true,
+          "hit_top5": true,
+          "precision_at_3": 0.3333,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_3": 1.0,
+          "latency_ms": 1684.89,
+          "top_retrieved": [
+            {
+              "rank": 1,
+              "filename": "29_India_Biological-Diversity-Amendment-Act-2023-Gazette.pdf",
+              "page_number": 1,
+              "score": 8.4242,
+              "chunk_preview": "13] NEW DELHI, THURSDAY, AUGUST 3, 2023/SRAVANA 12, 1945 (SAKA) bl Hkkx esa fHkUu i`\"B la[;k nh tkrh gS ftlls fd ;g vyx ladyu ds :i esa j[kk"
+            }
+          ]
+        },
+        {
+          "query_id": "Q09_HINGLISH_WIPO",
+          "category": "Hinglish Multilingual",
+          "query_text": "Patent file karte waqt genetic resources aur traditional knowledge ka source disclose karna kyu zaroori hai?",
+          "expected": "02_WIPO_Treaty-GRATK-2024.pdf",
+          "hit_top1": false,
+          "hit_top3": true,
+          "hit_top5": true,
+          "precision_at_3": 0.3333,
+          "reciprocal_rank": 0.5,
+          "ndcg_at_3": 0.6309,
+          "latency_ms": 1560.61,
+          "top_retrieved": [
+            {
+              "rank": 1,
+              "filename": "30_CBD_Nagoya-Protocol-Full-Text.pdf",
+              "page_number": 7,
+              "score": 10.1201,
+              "chunk_preview": "knowledge associated with genetic resources; and (c) Model contractual clauses for benefit-sharing arising from the utilization of  traditio"
+            },
+            {
+              "rank": 2,
+              "filename": "02_WIPO_Treaty-GRATK-2024.pdf",
+              "page_number": 4,
+              "score": 8.3878,
+              "chunk_preview": "(b) in cases where the information in Article 3.2(a) is not known to the applicant, or  where Article 3.2(a) does not apply, the source of t"
+            },
+            {
+              "rank": 3,
+              "filename": "29_India_Biological-Diversity-Amendment-Act-2023-Gazette.pdf",
+              "page_number": 3,
+              "score": 5.2053,
+              "chunk_preview": "No person or entity shall share or transfer any result of the research on any biological resource occurring in, or obtained or accessed from"
+            }
+          ]
+        },
+        {
+          "query_id": "Q10_HINGLISH_NBA",
+          "category": "Hinglish Multilingual",
+          "query_text": "NBA regulations 2014 ke according benefit sharing kitne percent pay karna hota hai?",
+          "expected": "12_India_ABS-Regulations-2014-NBA.pdf",
+          "hit_top1": true,
+          "hit_top3": true,
+          "hit_top5": true,
+          "precision_at_3": 0.6667,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_3": 0.7654,
+          "latency_ms": 1505.48,
+          "top_retrieved": [
+            {
+              "rank": 1,
+              "filename": "12_India_ABS-Regulations-2014-NBA.pdf",
+              "page_number": 4,
+              "score": 8.8237,
+              "chunk_preview": "9.  Mode of benefit sharing in IPR.  \u2014 (1) The applicant shall, in case of commercializing the IPR obtained, pay to the NBA such monetary an"
+            },
+            {
+              "rank": 2,
+              "filename": "12_India_ABS-Regulations-2014-NBA.pdf",
+              "page_number": 1,
+              "score": 5.6108,
+              "chunk_preview": "(2) The NBA shall, on being satisfied with the application under sub-regulation (1), enter into a benefit sharing agreement with the applica"
+            },
+            {
+              "rank": 3,
+              "filename": "30_CBD_Nagoya-Protocol-Full-Text.pdf",
+              "page_number": 6,
+              "score": 4.6038,
+              "chunk_preview": "6 Nagoya Protocol on Access and Benefit-sharing 7 Nagoya Protocol on Access and Benefit-sharing genetic resources where they have the establ"
+            }
+          ]
+        },
+        {
+          "query_id": "Q11_NEG_DISTRACTOR",
+          "category": "Negative Distractor",
+          "query_text": "What are the regulations for semiconductor wafer manufacturing in Texas cleanroom facilities?",
+          "expected": "NONE (Negative Distractor)",
+          "latency_ms": 1472.04,
+          "max_distractor_score": 4.9409,
+          "top_retrieved": [
+            {
+              "rank": 1,
+              "filename": "12_India_ABS-Regulations-2014-NBA.pdf",
+              "page_number": 7,
+              "score": 4.9409,
+              "chunk_preview": "Note: Application forms for access to biological resources and/ or associated knowledge, guidelines for filling them and form of agreements,"
+            },
+            {
+              "rank": 2,
+              "filename": "29_India_Biological-Diversity-Amendment-Act-2023-Gazette.pdf",
+              "page_number": 7,
+              "score": 4.0388,
+              "chunk_preview": "this section.\".  18.  In section 20 of the principal Act,\u2014 (i) in the marginal heading, for the words \"biological resource or knowledge\", th"
+            },
+            {
+              "rank": 3,
+              "filename": "30_CBD_Nagoya-Protocol-Full-Text.pdf",
+              "page_number": 6,
+              "score": 3.891,
+              "chunk_preview": "Such  sharing shall be upon mutually agreed terms.  2.  Each Party shall take legislative, administrative or policy measures, as  appropriat"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "config_id": "hybrid",
+      "config_name": "Hybrid (Dense + Sparse RRF)",
+      "queries": [
+        {
+          "query_id": "Q01_EN_WIPO",
+          "category": "English Legal/Treaty",
+          "query_text": "What are the mandatory disclosure obligations for patent applications based on genetic resources under the WIPO 2024 treaty?",
+          "expected": "02_WIPO_Treaty-GRATK-2024.pdf",
+          "hit_top1": true,
+          "hit_top3": true,
+          "hit_top5": true,
+          "precision_at_3": 0.6667,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_3": 0.7039,
+          "latency_ms": 4554.14,
+          "top_retrieved": [
+            {
+              "rank": 1,
+              "filename": "02_WIPO_Treaty-GRATK-2024.pdf",
+              "page_number": 6,
+              "score": 0.0164,
+              "chunk_preview": "genetic resources, to comply with any formality requirements  related to such disclosure requirement either upon filing of the international"
+            },
+            {
+              "rank": 2,
+              "filename": "30_CBD_Nagoya-Protocol-Full-Text.pdf",
+              "page_number": 6,
+              "score": 0.0164,
+              "chunk_preview": "Such  sharing shall be upon mutually agreed terms.  2.  Each Party shall take legislative, administrative or policy measures, as  appropriat"
+            },
+            {
+              "rank": 3,
+              "filename": "02_WIPO_Treaty-GRATK-2024.pdf",
+              "page_number": 4,
+              "score": 0.0161,
+              "chunk_preview": "3.4  Contracting Parties shall provide guidance to patent applicants on how to meet the  disclosure requirement as well as an opportunity fo"
+            }
+          ]
+        },
+        {
+          "query_id": "Q02_EN_NBA",
+          "category": "English Statutory/Regulations",
+          "query_text": "What is the benefit sharing percentage formula under NBA 2014 Regulations for commercial utilization?",
+          "expected": "12_India_ABS-Regulations-2014-NBA.pdf",
+          "hit_top1": true,
+          "hit_top3": true,
+          "hit_top5": true,
+          "precision_at_3": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_3": 1.0,
+          "latency_ms": 4158.65,
+          "top_retrieved": [
+            {
+              "rank": 1,
+              "filename": "12_India_ABS-Regulations-2014-NBA.pdf",
+              "page_number": 11,
+              "score": 0.0164,
+              "chunk_preview": "Fair and equitable benefit sharing options The following options, either one or more, may be applied in accordance with mutually agreed term"
+            },
+            {
+              "rank": 2,
+              "filename": "12_India_ABS-Regulations-2014-NBA.pdf",
+              "page_number": 1,
+              "score": 0.0164,
+              "chunk_preview": "the applicant.  2..  Procedure for access to biological resources, for commercial utilization or for bio-survey and bio- utilization for com"
+            },
+            {
+              "rank": 3,
+              "filename": "12_India_ABS-Regulations-2014-NBA.pdf",
+              "page_number": 3,
+              "score": 0.0161,
+              "chunk_preview": "knowledge of the applicant, of the results of  research.  (2) The NBA shall, on being satisfied with the application under sub-regulation (1"
+            }
+          ]
+        },
+        {
+          "query_id": "Q03_EN_BD_ACT",
+          "category": "English Statutory/Amendment",
+          "query_text": "How does the Biological Diversity Amendment Act 2023 exempt registered AYUSH practitioners and codified traditional knowledge?",
+          "expected": "29_India_Biological-Diversity-Amendment-Act-2023-Gazette.pdf",
+          "hit_top1": true,
+          "hit_top3": true,
+          "hit_top5": true,
+          "precision_at_3": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_3": 1.0,
+          "latency_ms": 4023.49,
+          "top_retrieved": [
+            {
+              "rank": 1,
+              "filename": "29_India_Biological-Diversity-Amendment-Act-2023-Gazette.pdf",
+              "page_number": 6,
+              "score": 0.0164,
+              "chunk_preview": "16.  In section 18 of the principal Act,\u2014 (a) for sub-sections (1) and (2), the following sub-sections shall be substituted, namely:\u2014 \"(1) T"
+            },
+            {
+              "rank": 2,
+              "filename": "29_India_Biological-Diversity-Amendment-Act-2023-Gazette.pdf",
+              "page_number": 3,
+              "score": 0.0164,
+              "chunk_preview": "No person or entity shall share or transfer any result of the research on any biological resource occurring in, or obtained or accessed from"
+            },
+            {
+              "rank": 3,
+              "filename": "29_India_Biological-Diversity-Amendment-Act-2023-Gazette.pdf",
+              "page_number": 2,
+              "score": 0.0161,
+              "chunk_preview": "codified traditional knowledge only for Indians) and information relating to the use of such biological resources, innovations and practices"
+            }
+          ]
+        },
+        {
+          "query_id": "Q04_EN_NAGOYA",
+          "category": "English International Protocol",
+          "query_text": "What are the requirements for prior informed consent and mutually agreed terms under the Nagoya Protocol?",
+          "expected": "30_CBD_Nagoya-Protocol-Full-Text.pdf",
+          "hit_top1": true,
+          "hit_top3": true,
+          "hit_top5": true,
+          "precision_at_3": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_3": 1.0,
+          "latency_ms": 3973.32,
+          "top_retrieved": [
+            {
+              "rank": 1,
+              "filename": "30_CBD_Nagoya-Protocol-Full-Text.pdf",
+              "page_number": 8,
+              "score": 0.0164,
+              "chunk_preview": "The national focal point shall make information available as follows:  (a) For applicants seeking access to genetic resources, information o"
+            },
+            {
+              "rank": 2,
+              "filename": "30_CBD_Nagoya-Protocol-Full-Text.pdf",
+              "page_number": 6,
+              "score": 0.0164,
+              "chunk_preview": "informed consent or approval and  involvement of indigenous and local communities for access to genetic  resources; and (g) Establish clear "
+            },
+            {
+              "rank": 3,
+              "filename": "30_CBD_Nagoya-Protocol-Full-Text.pdf",
+              "page_number": 8,
+              "score": 0.0161,
+              "chunk_preview": "The information shall include:  (a)  Legislative, administrative and policy measures on access and  benefit-sharing;  (b)  Information on th"
+            }
+          ]
+        },
+        {
+          "query_id": "Q05_TECH_WIPO_ART3",
+          "category": "Technical Exact/Article",
+          "query_text": "Article 3 of WIPO GRATK Treaty country of origin disclosure",
+          "expected": "02_WIPO_Treaty-GRATK-2024.pdf",
+          "hit_top1": false,
+          "hit_top3": true,
+          "hit_top5": true,
+          "precision_at_3": 0.6667,
+          "reciprocal_rank": 0.5,
+          "ndcg_at_3": 0.5307,
+          "latency_ms": 3725.8,
+          "top_retrieved": [
+            {
+              "rank": 1,
+              "filename": "30_CBD_Nagoya-Protocol-Full-Text.pdf",
+              "page_number": 9,
+              "score": 0.0164,
+              "chunk_preview": "resources to provide the information specified in the above paragraph  at a designated checkpoint."
+            },
+            {
+              "rank": 2,
+              "filename": "02_WIPO_Treaty-GRATK-2024.pdf",
+              "page_number": 5,
+              "score": 0.0164,
+              "chunk_preview": "GRATK/DC/7  page 5  ARTICLE 5  SANCTIONS AND REMEDIES  5.1 Each Contracting Party shall put in place appropriate, effective and proportionat"
+            },
+            {
+              "rank": 3,
+              "filename": "02_WIPO_Treaty-GRATK-2024.pdf",
+              "page_number": 4,
+              "score": 0.0161,
+              "chunk_preview": "For  greater certainty, Article 3.2(a) will be implemented without having any effect on the scope of the disclosure  requirement in Article "
+            }
+          ]
+        },
+        {
+          "query_id": "Q06_TECH_NBA_FORM1",
+          "category": "Technical Exact/Regulation",
+          "query_text": "Regulation 2 and Form I application to National Biodiversity Authority",
+          "expected": "12_India_ABS-Regulations-2014-NBA.pdf",
+          "hit_top1": false,
+          "hit_top3": true,
+          "hit_top5": true,
+          "precision_at_3": 0.6667,
+          "reciprocal_rank": 0.5,
+          "ndcg_at_3": 0.5307,
+          "latency_ms": 4388.66,
+          "top_retrieved": [
+            {
+              "rank": 1,
+              "filename": "30_CBD_Nagoya-Protocol-Full-Text.pdf",
+              "page_number": 9,
+              "score": 0.0164,
+              "chunk_preview": "resources to provide the information specified in the above paragraph  at a designated checkpoint."
+            },
+            {
+              "rank": 2,
+              "filename": "12_India_ABS-Regulations-2014-NBA.pdf",
+              "page_number": 5,
+              "score": 0.0164,
+              "chunk_preview": "(2) Any Government Institution which intend to send biological resources to carry out certain urgent studies to avert emergencies like epide"
+            },
+            {
+              "rank": 3,
+              "filename": "12_India_ABS-Regulations-2014-NBA.pdf",
+              "page_number": 6,
+              "score": 0.0161,
+              "chunk_preview": "and sustainable use of biological resources and to promote livelihoods of the local people from where the biological resources are accessed."
+            }
+          ]
+        },
+        {
+          "query_id": "Q07_HI_NAGOYA",
+          "category": "Hindi (Devanagari)",
+          "query_text": "\u0928\u093e\u0917\u094b\u092f\u093e \u092a\u094d\u0930\u094b\u091f\u094b\u0915\u0949\u0932 \u0915\u0947 \u0924\u0939\u0924 \u0906\u0928\u0941\u0935\u0902\u0936\u093f\u0915 \u0938\u0902\u0938\u093e\u0927\u0928\u094b\u0902 \u0915\u0947 \u0909\u092a\u092f\u094b\u0917 \u0914\u0930 \u0932\u093e\u092d \u0938\u093e\u091d\u093e\u0915\u0930\u0923 \u0915\u0947 \u0915\u094d\u092f\u093e \u0928\u093f\u092f\u092e \u0939\u0948\u0902?",
+          "expected": "30_CBD_Nagoya-Protocol-Full-Text.pdf",
+          "hit_top1": true,
+          "hit_top3": true,
+          "hit_top5": true,
+          "precision_at_3": 0.6667,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_3": 0.7039,
+          "latency_ms": 9958.89,
+          "top_retrieved": [
+            {
+              "rank": 1,
+              "filename": "30_CBD_Nagoya-Protocol-Full-Text.pdf",
+              "page_number": 6,
+              "score": 0.0164,
+              "chunk_preview": "6 Nagoya Protocol on Access and Benefit-sharing 7 Nagoya Protocol on Access and Benefit-sharing genetic resources where they have the establ"
+            },
+            {
+              "rank": 2,
+              "filename": "29_India_Biological-Diversity-Amendment-Act-2023-Gazette.pdf",
+              "page_number": 1,
+              "score": 0.0164,
+              "chunk_preview": "13] NEW DELHI, THURSDAY, AUGUST 3, 2023/SRAVANA 12, 1945 (SAKA) bl Hkkx esa fHkUu i`\"B la[;k nh tkrh gS ftlls fd ;g vyx ladyu ds :i esa j[kk"
+            },
+            {
+              "rank": 3,
+              "filename": "30_CBD_Nagoya-Protocol-Full-Text.pdf",
+              "page_number": 9,
+              "score": 0.0161,
+              "chunk_preview": "12 Nagoya Protocol on Access and Benefit-sharing 13 Nagoya Protocol on Access and Benefit-sharing Article 17 MONITORING THE UTILIZATION OF G"
+            }
+          ]
+        },
+        {
+          "query_id": "Q08_HI_AYUSH",
+          "category": "Hindi (Devanagari)",
+          "query_text": "\u092d\u093e\u0930\u0924\u0940\u092f \u091c\u0948\u0935\u093f\u0915 \u0935\u093f\u0935\u093f\u0927\u0924\u093e \u0938\u0902\u0936\u094b\u0927\u0928 \u0905\u0927\u093f\u0928\u093f\u092f\u092e \u0968\u0966\u0968\u0969 \u092e\u0947\u0902 \u0906\u092f\u0941\u0937 \u091a\u093f\u0915\u093f\u0924\u094d\u0938\u0915\u094b\u0902 \u0915\u094b \u0915\u094d\u092f\u093e \u091b\u0942\u091f \u0926\u0940 \u0917\u0908 \u0939\u0948?",
+          "expected": "29_India_Biological-Diversity-Amendment-Act-2023-Gazette.pdf",
+          "hit_top1": true,
+          "hit_top3": true,
+          "hit_top5": true,
+          "precision_at_3": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_3": 1.0,
+          "latency_ms": 8260.51,
+          "top_retrieved": [
+            {
+              "rank": 1,
+              "filename": "29_India_Biological-Diversity-Amendment-Act-2023-Gazette.pdf",
+              "page_number": 5,
+              "score": 0.0164,
+              "chunk_preview": "Welfare; (iii ) Ayurveda, Unani, Siddha, Sowa Rigpa, Yoga and Naturopathy and Homoeopathy; (iv) Biotechnology; (v) Environment and Climate C"
+            },
+            {
+              "rank": 2,
+              "filename": "29_India_Biological-Diversity-Amendment-Act-2023-Gazette.pdf",
+              "page_number": 1,
+              "score": 0.0164,
+              "chunk_preview": "13] NEW DELHI, THURSDAY, AUGUST 3, 2023/SRAVANA 12, 1945 (SAKA) bl Hkkx esa fHkUu i`\"B la[;k nh tkrh gS ftlls fd ;g vyx ladyu ds :i esa j[kk"
+            },
+            {
+              "rank": 3,
+              "filename": "29_India_Biological-Diversity-Amendment-Act-2023-Gazette.pdf",
+              "page_number": 8,
+              "score": 0.0161,
+              "chunk_preview": "8 THE GAZETTE OF INDIA EXTRAORDINARY [PART II\u2014 and knowledge relating thereto in accordance with mutually agreed terms and conditions betwee"
+            }
+          ]
+        },
+        {
+          "query_id": "Q09_HINGLISH_WIPO",
+          "category": "Hinglish Multilingual",
+          "query_text": "Patent file karte waqt genetic resources aur traditional knowledge ka source disclose karna kyu zaroori hai?",
+          "expected": "02_WIPO_Treaty-GRATK-2024.pdf",
+          "hit_top1": true,
+          "hit_top3": true,
+          "hit_top5": true,
+          "precision_at_3": 0.6667,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_3": 0.7039,
+          "latency_ms": 4577.26,
+          "top_retrieved": [
+            {
+              "rank": 1,
+              "filename": "02_WIPO_Treaty-GRATK-2024.pdf",
+              "page_number": 3,
+              "score": 0.0164,
+              "chunk_preview": "\u201cSource of traditional knowledge associated with genetic resources\u201d means any source  from which the applicant has obtained the traditional "
+            },
+            {
+              "rank": 2,
+              "filename": "30_CBD_Nagoya-Protocol-Full-Text.pdf",
+              "page_number": 7,
+              "score": 0.0164,
+              "chunk_preview": "knowledge associated with genetic resources; and (c) Model contractual clauses for benefit-sharing arising from the utilization of  traditio"
+            },
+            {
+              "rank": 3,
+              "filename": "02_WIPO_Treaty-GRATK-2024.pdf",
+              "page_number": 2,
+              "score": 0.0161,
+              "chunk_preview": "Recognizing the potential role of the patent system in contributing to the protection of genetic  resources and traditional knowledge associ"
+            }
+          ]
+        },
+        {
+          "query_id": "Q10_HINGLISH_NBA",
+          "category": "Hinglish Multilingual",
+          "query_text": "NBA regulations 2014 ke according benefit sharing kitne percent pay karna hota hai?",
+          "expected": "12_India_ABS-Regulations-2014-NBA.pdf",
+          "hit_top1": true,
+          "hit_top3": true,
+          "hit_top5": true,
+          "precision_at_3": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_3": 1.0,
+          "latency_ms": 4282.44,
+          "top_retrieved": [
+            {
+              "rank": 1,
+              "filename": "12_India_ABS-Regulations-2014-NBA.pdf",
+              "page_number": 11,
+              "score": 0.0164,
+              "chunk_preview": "Fair and equitable benefit sharing options The following options, either one or more, may be applied in accordance with mutually agreed term"
+            },
+            {
+              "rank": 2,
+              "filename": "12_India_ABS-Regulations-2014-NBA.pdf",
+              "page_number": 4,
+              "score": 0.0164,
+              "chunk_preview": "9.  Mode of benefit sharing in IPR.  \u2014 (1) The applicant shall, in case of commercializing the IPR obtained, pay to the NBA such monetary an"
+            },
+            {
+              "rank": 3,
+              "filename": "12_India_ABS-Regulations-2014-NBA.pdf",
+              "page_number": 3,
+              "score": 0.0161,
+              "chunk_preview": "knowledge of the applicant, of the results of  research.  (2) The NBA shall, on being satisfied with the application under sub-regulation (1"
+            }
+          ]
+        },
+        {
+          "query_id": "Q11_NEG_DISTRACTOR",
+          "category": "Negative Distractor",
+          "query_text": "What are the regulations for semiconductor wafer manufacturing in Texas cleanroom facilities?",
+          "expected": "NONE (Negative Distractor)",
+          "latency_ms": 3921.24,
+          "max_distractor_score": 0.0164,
+          "top_retrieved": [
+            {
+              "rank": 1,
+              "filename": "30_CBD_Nagoya-Protocol-Full-Text.pdf",
+              "page_number": 9,
+              "score": 0.0164,
+              "chunk_preview": "resources to provide the information specified in the above paragraph  at a designated checkpoint."
+            },
+            {
+              "rank": 2,
+              "filename": "12_India_ABS-Regulations-2014-NBA.pdf",
+              "page_number": 7,
+              "score": 0.0164,
+              "chunk_preview": "Note: Application forms for access to biological resources and/ or associated knowledge, guidelines for filling them and form of agreements,"
+            },
+            {
+              "rank": 3,
+              "filename": "12_India_ABS-Regulations-2014-NBA.pdf",
+              "page_number": 6,
+              "score": 0.0161,
+              "chunk_preview": "and sustainable use of biological resources and to promote livelihoods of the local people from where the biological resources are accessed."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "config_id": "dense_rerank",
+      "config_name": "Dense + Qwen Reranker",
+      "queries": [
+        {
+          "query_id": "Q01_EN_WIPO",
+          "category": "English Legal/Treaty",
+          "query_text": "What are the mandatory disclosure obligations for patent applications based on genetic resources under the WIPO 2024 treaty?",
+          "expected": "02_WIPO_Treaty-GRATK-2024.pdf",
+          "hit_top1": true,
+          "hit_top3": true,
+          "hit_top5": true,
+          "precision_at_3": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_3": 1.0,
+          "latency_ms": 78980.73,
+          "top_retrieved": [
+            {
+              "rank": 1,
+              "filename": "02_WIPO_Treaty-GRATK-2024.pdf",
+              "page_number": 6,
+              "score": 1.0,
+              "chunk_preview": "genetic resources, to comply with any formality requirements  related to such disclosure requirement either upon filing of the international"
+            },
+            {
+              "rank": 2,
+              "filename": "02_WIPO_Treaty-GRATK-2024.pdf",
+              "page_number": 4,
+              "score": 1.0,
+              "chunk_preview": "GRATK/DC/7  page 4  ARTICLE 3  DISCLOSURE REQUIREMENT  3.1 Where the claimed invention in a patent application is based on genetic resources"
+            },
+            {
+              "rank": 3,
+              "filename": "02_WIPO_Treaty-GRATK-2024.pdf",
+              "page_number": 4,
+              "score": 1.0,
+              "chunk_preview": "2 Agreed Statement:  In cases where there is more than one country of origin, the applicant shall disclose the country  of origin from which"
+            }
+          ]
+        },
+        {
+          "query_id": "Q02_EN_NBA",
+          "category": "English Statutory/Regulations",
+          "query_text": "What is the benefit sharing percentage formula under NBA 2014 Regulations for commercial utilization?",
+          "expected": "12_India_ABS-Regulations-2014-NBA.pdf",
+          "hit_top1": true,
+          "hit_top3": true,
+          "hit_top5": true,
+          "precision_at_3": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_3": 1.0,
+          "latency_ms": 68756.79,
+          "top_retrieved": [
+            {
+              "rank": 1,
+              "filename": "12_India_ABS-Regulations-2014-NBA.pdf",
+              "page_number": 1,
+              "score": 1.0,
+              "chunk_preview": "(2) The NBA or the SBB, as the case may be, shall, on being satisfied with the application under sub-regulation (1), enter into a benefit sh"
+            },
+            {
+              "rank": 2,
+              "filename": "12_India_ABS-Regulations-2014-NBA.pdf",
+              "page_number": 5,
+              "score": 1.0,
+              "chunk_preview": "15.  Sharing of benefits.\u2014 (1) Where approval has been granted by the NBA for research or for commercial utilization or for transfer of resu"
+            },
+            {
+              "rank": 3,
+              "filename": "12_India_ABS-Regulations-2014-NBA.pdf",
+              "page_number": 4,
+              "score": 0.9844,
+              "chunk_preview": "(2) The NBA shall, on being satisfied with the application under sub-regulation (1), enter into a benefit sharing agreement with the applica"
+            }
+          ]
+        },
+        {
+          "query_id": "Q03_EN_BD_ACT",
+          "category": "English Statutory/Amendment",
+          "query_text": "How does the Biological Diversity Amendment Act 2023 exempt registered AYUSH practitioners and codified traditional knowledge?",
+          "expected": "29_India_Biological-Diversity-Amendment-Act-2023-Gazette.pdf",
+          "hit_top1": true,
+          "hit_top3": true,
+          "hit_top5": true,
+          "precision_at_3": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_3": 1.0,
+          "latency_ms": 65213.75,
+          "top_retrieved": [
+            {
+              "rank": 1,
+              "filename": "29_India_Biological-Diversity-Amendment-Act-2023-Gazette.pdf",
+              "page_number": 4,
+              "score": 1.0,
+              "chunk_preview": "local people and communities of the area, including growers and cultivators of biodiversity and to vaids, hakims and registered AYUSH practi"
+            },
+            {
+              "rank": 2,
+              "filename": "29_India_Biological-Diversity-Amendment-Act-2023-Gazette.pdf",
+              "page_number": 2,
+              "score": 0.9844,
+              "chunk_preview": "codified traditional knowledge only for Indians) and information relating to the use of such biological resources, innovations and practices"
+            },
+            {
+              "rank": 3,
+              "filename": "29_India_Biological-Diversity-Amendment-Act-2023-Gazette.pdf",
+              "page_number": 10,
+              "score": 0.6797,
+              "chunk_preview": "Biodiversity Boards to undertake measures for conservation and sustainable use of biological diversity or traditional knowledge associated t"
+            }
+          ]
+        },
+        {
+          "query_id": "Q04_EN_NAGOYA",
+          "category": "English International Protocol",
+          "query_text": "What are the requirements for prior informed consent and mutually agreed terms under the Nagoya Protocol?",
+          "expected": "30_CBD_Nagoya-Protocol-Full-Text.pdf",
+          "hit_top1": true,
+          "hit_top3": true,
+          "hit_top5": true,
+          "precision_at_3": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_3": 1.0,
+          "latency_ms": 60258.98,
+          "top_retrieved": [
+            {
+              "rank": 1,
+              "filename": "30_CBD_Nagoya-Protocol-Full-Text.pdf",
+              "page_number": 8,
+              "score": 1.0,
+              "chunk_preview": "The national focal point shall make information available as follows:  (a) For applicants seeking access to genetic resources, information o"
+            },
+            {
+              "rank": 2,
+              "filename": "30_CBD_Nagoya-Protocol-Full-Text.pdf",
+              "page_number": 8,
+              "score": 1.0,
+              "chunk_preview": "The information shall include:  (a)  Legislative, administrative and policy measures on access and  benefit-sharing;  (b)  Information on th"
+            },
+            {
+              "rank": 3,
+              "filename": "30_CBD_Nagoya-Protocol-Full-Text.pdf",
+              "page_number": 6,
+              "score": 1.0,
+              "chunk_preview": "transparent written decision by a competent national  authority, in a cost-effective manner and within a reasonable period of time; (e)  Pro"
+            }
+          ]
+        },
+        {
+          "query_id": "Q05_TECH_WIPO_ART3",
+          "category": "Technical Exact/Article",
+          "query_text": "Article 3 of WIPO GRATK Treaty country of origin disclosure",
+          "expected": "02_WIPO_Treaty-GRATK-2024.pdf",
+          "hit_top1": true,
+          "hit_top3": true,
+          "hit_top5": true,
+          "precision_at_3": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_3": 1.0,
+          "latency_ms": 59279.1,
+          "top_retrieved": [
+            {
+              "rank": 1,
+              "filename": "02_WIPO_Treaty-GRATK-2024.pdf",
+              "page_number": 4,
+              "score": 1.0,
+              "chunk_preview": "For  greater certainty, Article 3.2(a) will be implemented without having any effect on the scope of the disclosure  requirement in Article "
+            },
+            {
+              "rank": 2,
+              "filename": "02_WIPO_Treaty-GRATK-2024.pdf",
+              "page_number": 4,
+              "score": 1.0,
+              "chunk_preview": "2 Agreed Statement:  In cases where there is more than one country of origin, the applicant shall disclose the country  of origin from which"
+            },
+            {
+              "rank": 3,
+              "filename": "02_WIPO_Treaty-GRATK-2024.pdf",
+              "page_number": 4,
+              "score": 1.0,
+              "chunk_preview": "GRATK/DC/7  page 4  ARTICLE 3  DISCLOSURE REQUIREMENT  3.1 Where the claimed invention in a patent application is based on genetic resources"
+            }
+          ]
+        },
+        {
+          "query_id": "Q06_TECH_NBA_FORM1",
+          "category": "Technical Exact/Regulation",
+          "query_text": "Regulation 2 and Form I application to National Biodiversity Authority",
+          "expected": "12_India_ABS-Regulations-2014-NBA.pdf",
+          "hit_top1": false,
+          "hit_top3": true,
+          "hit_top5": true,
+          "precision_at_3": 0.3333,
+          "reciprocal_rank": 0.3333,
+          "ndcg_at_3": 0.3066,
+          "latency_ms": 61176.59,
+          "top_retrieved": [
+            {
+              "rank": 1,
+              "filename": "29_India_Biological-Diversity-Amendment-Act-2023-Gazette.pdf",
+              "page_number": 7,
+              "score": 1.0,
+              "chunk_preview": "referred to under sub-section ( 2) of section 3 for monetary consideration or otherwise, he shall make an application to the National Biodiv"
+            },
+            {
+              "rank": 2,
+              "filename": "29_India_Biological-Diversity-Amendment-Act-2023-Gazette.pdf",
+              "page_number": 7,
+              "score": 0.9922,
+              "chunk_preview": "(4) The National Biodiversity Authority shall place in public domain the details of every approval granted or rejected under this section.\"."
+            },
+            {
+              "rank": 3,
+              "filename": "12_India_ABS-Regulations-2014-NBA.pdf",
+              "page_number": 7,
+              "score": 0.9844,
+              "chunk_preview": "Note: Application forms for access to biological resources and/ or associated knowledge, guidelines for filling them and form of agreements,"
+            }
+          ]
+        },
+        {
+          "query_id": "Q07_HI_NAGOYA",
+          "category": "Hindi (Devanagari)",
+          "query_text": "\u0928\u093e\u0917\u094b\u092f\u093e \u092a\u094d\u0930\u094b\u091f\u094b\u0915\u0949\u0932 \u0915\u0947 \u0924\u0939\u0924 \u0906\u0928\u0941\u0935\u0902\u0936\u093f\u0915 \u0938\u0902\u0938\u093e\u0927\u0928\u094b\u0902 \u0915\u0947 \u0909\u092a\u092f\u094b\u0917 \u0914\u0930 \u0932\u093e\u092d \u0938\u093e\u091d\u093e\u0915\u0930\u0923 \u0915\u0947 \u0915\u094d\u092f\u093e \u0928\u093f\u092f\u092e \u0939\u0948\u0902?",
+          "expected": "30_CBD_Nagoya-Protocol-Full-Text.pdf",
+          "hit_top1": true,
+          "hit_top3": true,
+          "hit_top5": true,
+          "precision_at_3": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_3": 1.0,
+          "latency_ms": 93300.74,
+          "top_retrieved": [
+            {
+              "rank": 1,
+              "filename": "30_CBD_Nagoya-Protocol-Full-Text.pdf",
+              "page_number": 6,
+              "score": 1.0,
+              "chunk_preview": "6 Nagoya Protocol on Access and Benefit-sharing 7 Nagoya Protocol on Access and Benefit-sharing genetic resources where they have the establ"
+            },
+            {
+              "rank": 2,
+              "filename": "30_CBD_Nagoya-Protocol-Full-Text.pdf",
+              "page_number": 9,
+              "score": 1.0,
+              "chunk_preview": "12 Nagoya Protocol on Access and Benefit-sharing 13 Nagoya Protocol on Access and Benefit-sharing Article 17 MONITORING THE UTILIZATION OF G"
+            },
+            {
+              "rank": 3,
+              "filename": "30_CBD_Nagoya-Protocol-Full-Text.pdf",
+              "page_number": 3,
+              "score": 1.0,
+              "chunk_preview": "Summary: \u201cTh  is booklet contains the text and annex of the Nagoya Protocol on Access to Genetic  Resources and the Fair and Equitable Shari"
+            }
+          ]
+        },
+        {
+          "query_id": "Q08_HI_AYUSH",
+          "category": "Hindi (Devanagari)",
+          "query_text": "\u092d\u093e\u0930\u0924\u0940\u092f \u091c\u0948\u0935\u093f\u0915 \u0935\u093f\u0935\u093f\u0927\u0924\u093e \u0938\u0902\u0936\u094b\u0927\u0928 \u0905\u0927\u093f\u0928\u093f\u092f\u092e \u0968\u0966\u0968\u0969 \u092e\u0947\u0902 \u0906\u092f\u0941\u0937 \u091a\u093f\u0915\u093f\u0924\u094d\u0938\u0915\u094b\u0902 \u0915\u094b \u0915\u094d\u092f\u093e \u091b\u0942\u091f \u0926\u0940 \u0917\u0908 \u0939\u0948?",
+          "expected": "29_India_Biological-Diversity-Amendment-Act-2023-Gazette.pdf",
+          "hit_top1": true,
+          "hit_top3": true,
+          "hit_top5": true,
+          "precision_at_3": 0.6667,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_3": 0.7039,
+          "latency_ms": 93448.82,
+          "top_retrieved": [
+            {
+              "rank": 1,
+              "filename": "29_India_Biological-Diversity-Amendment-Act-2023-Gazette.pdf",
+              "page_number": 1,
+              "score": 0.9492,
+              "chunk_preview": "THE BIOLOGICAL DIVERSITY (AMENDMENT) ACT, 2023 NO.  10 OF 2023 [3rd August, 2023.] An Act further to amend the Biological Diversity Act, 200"
+            },
+            {
+              "rank": 2,
+              "filename": "12_India_ABS-Regulations-2014-NBA.pdf",
+              "page_number": 1,
+              "score": 0.377,
+              "chunk_preview": "MINISTRY OF ENVIRONMENT, FORESTS AND CLIMATE CHANGE (National Biodiversity Authority) NOTIFICATION New Delhi, the 21st November, 2014 G.S.R "
+            },
+            {
+              "rank": 3,
+              "filename": "29_India_Biological-Diversity-Amendment-Act-2023-Gazette.pdf",
+              "page_number": 5,
+              "score": 0.0183,
+              "chunk_preview": "Welfare; (iii ) Ayurveda, Unani, Siddha, Sowa Rigpa, Yoga and Naturopathy and Homoeopathy; (iv) Biotechnology; (v) Environment and Climate C"
+            }
+          ]
+        },
+        {
+          "query_id": "Q09_HINGLISH_WIPO",
+          "category": "Hinglish Multilingual",
+          "query_text": "Patent file karte waqt genetic resources aur traditional knowledge ka source disclose karna kyu zaroori hai?",
+          "expected": "02_WIPO_Treaty-GRATK-2024.pdf",
+          "hit_top1": true,
+          "hit_top3": true,
+          "hit_top5": true,
+          "precision_at_3": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_3": 1.0,
+          "latency_ms": 61198.96,
+          "top_retrieved": [
+            {
+              "rank": 1,
+              "filename": "02_WIPO_Treaty-GRATK-2024.pdf",
+              "page_number": 3,
+              "score": 1.0,
+              "chunk_preview": "\u201cSource of traditional knowledge associated with genetic resources\u201d means any source  from which the applicant has obtained the traditional "
+            },
+            {
+              "rank": 2,
+              "filename": "02_WIPO_Treaty-GRATK-2024.pdf",
+              "page_number": 2,
+              "score": 1.0,
+              "chunk_preview": "Recognizing the potential role of the patent system in contributing to the protection of genetic  resources and traditional knowledge associ"
+            },
+            {
+              "rank": 3,
+              "filename": "02_WIPO_Treaty-GRATK-2024.pdf",
+              "page_number": 2,
+              "score": 1.0,
+              "chunk_preview": "Emphasizing the importance of patent offices having access to appropriate information on  genetic resources and traditional knowledge associ"
+            }
+          ]
+        },
+        {
+          "query_id": "Q10_HINGLISH_NBA",
+          "category": "Hinglish Multilingual",
+          "query_text": "NBA regulations 2014 ke according benefit sharing kitne percent pay karna hota hai?",
+          "expected": "12_India_ABS-Regulations-2014-NBA.pdf",
+          "hit_top1": true,
+          "hit_top3": true,
+          "hit_top5": true,
+          "precision_at_3": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_3": 1.0,
+          "latency_ms": 79846.19,
+          "top_retrieved": [
+            {
+              "rank": 1,
+              "filename": "12_India_ABS-Regulations-2014-NBA.pdf",
+              "page_number": 11,
+              "score": 0.9922,
+              "chunk_preview": "Fair and equitable benefit sharing options The following options, either one or more, may be applied in accordance with mutually agreed term"
+            },
+            {
+              "rank": 2,
+              "filename": "12_India_ABS-Regulations-2014-NBA.pdf",
+              "page_number": 5,
+              "score": 0.9922,
+              "chunk_preview": "15.  Sharing of benefits.\u2014 (1) Where approval has been granted by the NBA for research or for commercial utilization or for transfer of resu"
+            },
+            {
+              "rank": 3,
+              "filename": "12_India_ABS-Regulations-2014-NBA.pdf",
+              "page_number": 1,
+              "score": 0.9922,
+              "chunk_preview": "(2) The NBA shall, on being satisfied with the application under sub-regulation (1), enter into a benefit sharing agreement with the applica"
+            }
+          ]
+        },
+        {
+          "query_id": "Q11_NEG_DISTRACTOR",
+          "category": "Negative Distractor",
+          "query_text": "What are the regulations for semiconductor wafer manufacturing in Texas cleanroom facilities?",
+          "expected": "NONE (Negative Distractor)",
+          "latency_ms": 82952.03,
+          "max_distractor_score": 0.0003,
+          "top_retrieved": [
+            {
+              "rank": 1,
+              "filename": "30_CBD_Nagoya-Protocol-Full-Text.pdf",
+              "page_number": 8,
+              "score": 0.0003,
+              "chunk_preview": "3.  Additional information, if available and as appropriate, may include: (a) Relevant competent authorities of indigenous and local communi"
+            },
+            {
+              "rank": 2,
+              "filename": "12_India_ABS-Regulations-2014-NBA.pdf",
+              "page_number": 3,
+              "score": 0.0002,
+              "chunk_preview": "knowledge of the applicant, of the results of  research.  (2) The NBA shall, on being satisfied with the application under sub-regulation (1"
+            },
+            {
+              "rank": 3,
+              "filename": "30_CBD_Nagoya-Protocol-Full-Text.pdf",
+              "page_number": 9,
+              "score": 0.0001,
+              "chunk_preview": "resources to provide the information specified in the above paragraph  at a designated checkpoint."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "config_id": "hybrid_rerank",
+      "config_name": "Hybrid + Qwen Reranker",
+      "queries": [
+        {
+          "query_id": "Q01_EN_WIPO",
+          "category": "English Legal/Treaty",
+          "query_text": "What are the mandatory disclosure obligations for patent applications based on genetic resources under the WIPO 2024 treaty?",
+          "expected": "02_WIPO_Treaty-GRATK-2024.pdf",
+          "hit_top1": true,
+          "hit_top3": true,
+          "hit_top5": true,
+          "precision_at_3": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_3": 1.0,
+          "latency_ms": 107730.77,
+          "top_retrieved": [
+            {
+              "rank": 1,
+              "filename": "02_WIPO_Treaty-GRATK-2024.pdf",
+              "page_number": 6,
+              "score": 1.0,
+              "chunk_preview": "genetic resources, to comply with any formality requirements  related to such disclosure requirement either upon filing of the international"
+            },
+            {
+              "rank": 2,
+              "filename": "02_WIPO_Treaty-GRATK-2024.pdf",
+              "page_number": 4,
+              "score": 1.0,
+              "chunk_preview": "GRATK/DC/7  page 4  ARTICLE 3  DISCLOSURE REQUIREMENT  3.1 Where the claimed invention in a patent application is based on genetic resources"
+            },
+            {
+              "rank": 3,
+              "filename": "02_WIPO_Treaty-GRATK-2024.pdf",
+              "page_number": 4,
+              "score": 0.9922,
+              "chunk_preview": "3.4  Contracting Parties shall provide guidance to patent applicants on how to meet the  disclosure requirement as well as an opportunity fo"
+            }
+          ]
+        },
+        {
+          "query_id": "Q02_EN_NBA",
+          "category": "English Statutory/Regulations",
+          "query_text": "What is the benefit sharing percentage formula under NBA 2014 Regulations for commercial utilization?",
+          "expected": "12_India_ABS-Regulations-2014-NBA.pdf",
+          "hit_top1": true,
+          "hit_top3": true,
+          "hit_top5": true,
+          "precision_at_3": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_3": 1.0,
+          "latency_ms": 100877.12,
+          "top_retrieved": [
+            {
+              "rank": 1,
+              "filename": "12_India_ABS-Regulations-2014-NBA.pdf",
+              "page_number": 1,
+              "score": 1.0,
+              "chunk_preview": "(2) The NBA or the SBB, as the case may be, shall, on being satisfied with the application under sub-regulation (1), enter into a benefit sh"
+            },
+            {
+              "rank": 2,
+              "filename": "12_India_ABS-Regulations-2014-NBA.pdf",
+              "page_number": 1,
+              "score": 0.9609,
+              "chunk_preview": "(2) The NBA shall, on being satisfied with the application under sub-regulation (1), enter into a benefit sharing agreement with the applica"
+            },
+            {
+              "rank": 3,
+              "filename": "12_India_ABS-Regulations-2014-NBA.pdf",
+              "page_number": 11,
+              "score": 0.9492,
+              "chunk_preview": "Fair and equitable benefit sharing options The following options, either one or more, may be applied in accordance with mutually agreed term"
+            }
+          ]
+        },
+        {
+          "query_id": "Q03_EN_BD_ACT",
+          "category": "English Statutory/Amendment",
+          "query_text": "How does the Biological Diversity Amendment Act 2023 exempt registered AYUSH practitioners and codified traditional knowledge?",
+          "expected": "29_India_Biological-Diversity-Amendment-Act-2023-Gazette.pdf",
+          "hit_top1": true,
+          "hit_top3": true,
+          "hit_top5": true,
+          "precision_at_3": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_3": 1.0,
+          "latency_ms": 111926.92,
+          "top_retrieved": [
+            {
+              "rank": 1,
+              "filename": "29_India_Biological-Diversity-Amendment-Act-2023-Gazette.pdf",
+              "page_number": 2,
+              "score": 0.9844,
+              "chunk_preview": "codified traditional knowledge only for Indians) and information relating to the use of such biological resources, innovations and practices"
+            },
+            {
+              "rank": 2,
+              "filename": "29_India_Biological-Diversity-Amendment-Act-2023-Gazette.pdf",
+              "page_number": 3,
+              "score": 0.9688,
+              "chunk_preview": "No person or entity shall share or transfer any result of the research on any biological resource occurring in, or obtained or accessed from"
+            },
+            {
+              "rank": 3,
+              "filename": "29_India_Biological-Diversity-Amendment-Act-2023-Gazette.pdf",
+              "page_number": 4,
+              "score": 0.9609,
+              "chunk_preview": "(1) No person, other than the person covered under sub-section (2) of section 3, shall access any biological resource and its associated kno"
+            }
+          ]
+        },
+        {
+          "query_id": "Q04_EN_NAGOYA",
+          "category": "English International Protocol",
+          "query_text": "What are the requirements for prior informed consent and mutually agreed terms under the Nagoya Protocol?",
+          "expected": "30_CBD_Nagoya-Protocol-Full-Text.pdf",
+          "hit_top1": true,
+          "hit_top3": true,
+          "hit_top5": true,
+          "precision_at_3": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_3": 1.0,
+          "latency_ms": 90249.74,
+          "top_retrieved": [
+            {
+              "rank": 1,
+              "filename": "30_CBD_Nagoya-Protocol-Full-Text.pdf",
+              "page_number": 8,
+              "score": 1.0,
+              "chunk_preview": "The national focal point shall make information available as follows:  (a) For applicants seeking access to genetic resources, information o"
+            },
+            {
+              "rank": 2,
+              "filename": "30_CBD_Nagoya-Protocol-Full-Text.pdf",
+              "page_number": 6,
+              "score": 1.0,
+              "chunk_preview": "informed consent or approval and  involvement of indigenous and local communities for access to genetic  resources; and (g) Establish clear "
+            },
+            {
+              "rank": 3,
+              "filename": "30_CBD_Nagoya-Protocol-Full-Text.pdf",
+              "page_number": 8,
+              "score": 1.0,
+              "chunk_preview": "The information shall include:  (a)  Legislative, administrative and policy measures on access and  benefit-sharing;  (b)  Information on th"
+            }
+          ]
+        },
+        {
+          "query_id": "Q05_TECH_WIPO_ART3",
+          "category": "Technical Exact/Article",
+          "query_text": "Article 3 of WIPO GRATK Treaty country of origin disclosure",
+          "expected": "02_WIPO_Treaty-GRATK-2024.pdf",
+          "hit_top1": true,
+          "hit_top3": true,
+          "hit_top5": true,
+          "precision_at_3": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_3": 1.0,
+          "latency_ms": 89107.87,
+          "top_retrieved": [
+            {
+              "rank": 1,
+              "filename": "02_WIPO_Treaty-GRATK-2024.pdf",
+              "page_number": 4,
+              "score": 1.0,
+              "chunk_preview": "For  greater certainty, Article 3.2(a) will be implemented without having any effect on the scope of the disclosure  requirement in Article "
+            },
+            {
+              "rank": 2,
+              "filename": "02_WIPO_Treaty-GRATK-2024.pdf",
+              "page_number": 4,
+              "score": 1.0,
+              "chunk_preview": "2 Agreed Statement:  In cases where there is more than one country of origin, the applicant shall disclose the country  of origin from which"
+            },
+            {
+              "rank": 3,
+              "filename": "02_WIPO_Treaty-GRATK-2024.pdf",
+              "page_number": 5,
+              "score": 0.9844,
+              "chunk_preview": "GRATK/DC/7  page 5  ARTICLE 5  SANCTIONS AND REMEDIES  5.1 Each Contracting Party shall put in place appropriate, effective and proportionat"
+            }
+          ]
+        },
+        {
+          "query_id": "Q06_TECH_NBA_FORM1",
+          "category": "Technical Exact/Regulation",
+          "query_text": "Regulation 2 and Form I application to National Biodiversity Authority",
+          "expected": "12_India_ABS-Regulations-2014-NBA.pdf",
+          "hit_top1": true,
+          "hit_top3": true,
+          "hit_top5": true,
+          "precision_at_3": 0.6667,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_3": 0.7039,
+          "latency_ms": 95642.91,
+          "top_retrieved": [
+            {
+              "rank": 1,
+              "filename": "12_India_ABS-Regulations-2014-NBA.pdf",
+              "page_number": 5,
+              "score": 1.0,
+              "chunk_preview": "(2) Any Government Institution which intend to send biological resources to carry out certain urgent studies to avert emergencies like epide"
+            },
+            {
+              "rank": 2,
+              "filename": "29_India_Biological-Diversity-Amendment-Act-2023-Gazette.pdf",
+              "page_number": 7,
+              "score": 0.9844,
+              "chunk_preview": "SEC.  1] THE GAZETTE OF INDIA EXTRAORDINARY 7 (b) after sub-section (3), the following sub-section shall be inserted, namely:\u2014 \"(3A) The Nat"
+            },
+            {
+              "rank": 3,
+              "filename": "12_India_ABS-Regulations-2014-NBA.pdf",
+              "page_number": 7,
+              "score": 0.9844,
+              "chunk_preview": "Note: Application forms for access to biological resources and/ or associated knowledge, guidelines for filling them and form of agreements,"
+            }
+          ]
+        },
+        {
+          "query_id": "Q07_HI_NAGOYA",
+          "category": "Hindi (Devanagari)",
+          "query_text": "\u0928\u093e\u0917\u094b\u092f\u093e \u092a\u094d\u0930\u094b\u091f\u094b\u0915\u0949\u0932 \u0915\u0947 \u0924\u0939\u0924 \u0906\u0928\u0941\u0935\u0902\u0936\u093f\u0915 \u0938\u0902\u0938\u093e\u0927\u0928\u094b\u0902 \u0915\u0947 \u0909\u092a\u092f\u094b\u0917 \u0914\u0930 \u0932\u093e\u092d \u0938\u093e\u091d\u093e\u0915\u0930\u0923 \u0915\u0947 \u0915\u094d\u092f\u093e \u0928\u093f\u092f\u092e \u0939\u0948\u0902?",
+          "expected": "30_CBD_Nagoya-Protocol-Full-Text.pdf",
+          "hit_top1": true,
+          "hit_top3": true,
+          "hit_top5": true,
+          "precision_at_3": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_3": 1.0,
+          "latency_ms": 197841.93,
+          "top_retrieved": [
+            {
+              "rank": 1,
+              "filename": "30_CBD_Nagoya-Protocol-Full-Text.pdf",
+              "page_number": 6,
+              "score": 1.0,
+              "chunk_preview": "6 Nagoya Protocol on Access and Benefit-sharing 7 Nagoya Protocol on Access and Benefit-sharing genetic resources where they have the establ"
+            },
+            {
+              "rank": 2,
+              "filename": "30_CBD_Nagoya-Protocol-Full-Text.pdf",
+              "page_number": 9,
+              "score": 1.0,
+              "chunk_preview": "12 Nagoya Protocol on Access and Benefit-sharing 13 Nagoya Protocol on Access and Benefit-sharing Article 17 MONITORING THE UTILIZATION OF G"
+            },
+            {
+              "rank": 3,
+              "filename": "30_CBD_Nagoya-Protocol-Full-Text.pdf",
+              "page_number": 3,
+              "score": 1.0,
+              "chunk_preview": "Summary: \u201cTh  is booklet contains the text and annex of the Nagoya Protocol on Access to Genetic  Resources and the Fair and Equitable Shari"
+            }
+          ]
+        },
+        {
+          "query_id": "Q08_HI_AYUSH",
+          "category": "Hindi (Devanagari)",
+          "query_text": "\u092d\u093e\u0930\u0924\u0940\u092f \u091c\u0948\u0935\u093f\u0915 \u0935\u093f\u0935\u093f\u0927\u0924\u093e \u0938\u0902\u0936\u094b\u0927\u0928 \u0905\u0927\u093f\u0928\u093f\u092f\u092e \u0968\u0966\u0968\u0969 \u092e\u0947\u0902 \u0906\u092f\u0941\u0937 \u091a\u093f\u0915\u093f\u0924\u094d\u0938\u0915\u094b\u0902 \u0915\u094b \u0915\u094d\u092f\u093e \u091b\u0942\u091f \u0926\u0940 \u0917\u0908 \u0939\u0948?",
+          "expected": "29_India_Biological-Diversity-Amendment-Act-2023-Gazette.pdf",
+          "hit_top1": true,
+          "hit_top3": true,
+          "hit_top5": true,
+          "precision_at_3": 0.6667,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_3": 0.7039,
+          "latency_ms": 205230.59,
+          "top_retrieved": [
+            {
+              "rank": 1,
+              "filename": "29_India_Biological-Diversity-Amendment-Act-2023-Gazette.pdf",
+              "page_number": 1,
+              "score": 0.9492,
+              "chunk_preview": "THE BIOLOGICAL DIVERSITY (AMENDMENT) ACT, 2023 NO.  10 OF 2023 [3rd August, 2023.] An Act further to amend the Biological Diversity Act, 200"
+            },
+            {
+              "rank": 2,
+              "filename": "12_India_ABS-Regulations-2014-NBA.pdf",
+              "page_number": 1,
+              "score": 0.3066,
+              "chunk_preview": "MINISTRY OF ENVIRONMENT, FORESTS AND CLIMATE CHANGE (National Biodiversity Authority) NOTIFICATION New Delhi, the 21st November, 2014 G.S.R "
+            },
+            {
+              "rank": 3,
+              "filename": "29_India_Biological-Diversity-Amendment-Act-2023-Gazette.pdf",
+              "page_number": 5,
+              "score": 0.0192,
+              "chunk_preview": "Welfare; (iii ) Ayurveda, Unani, Siddha, Sowa Rigpa, Yoga and Naturopathy and Homoeopathy; (iv) Biotechnology; (v) Environment and Climate C"
+            }
+          ]
+        },
+        {
+          "query_id": "Q09_HINGLISH_WIPO",
+          "category": "Hinglish Multilingual",
+          "query_text": "Patent file karte waqt genetic resources aur traditional knowledge ka source disclose karna kyu zaroori hai?",
+          "expected": "02_WIPO_Treaty-GRATK-2024.pdf",
+          "hit_top1": true,
+          "hit_top3": true,
+          "hit_top5": true,
+          "precision_at_3": 0.6667,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_3": 0.7039,
+          "latency_ms": 99260.74,
+          "top_retrieved": [
+            {
+              "rank": 1,
+              "filename": "02_WIPO_Treaty-GRATK-2024.pdf",
+              "page_number": 3,
+              "score": 1.0,
+              "chunk_preview": "\u201cSource of traditional knowledge associated with genetic resources\u201d means any source  from which the applicant has obtained the traditional "
+            },
+            {
+              "rank": 2,
+              "filename": "30_CBD_Nagoya-Protocol-Full-Text.pdf",
+              "page_number": 7,
+              "score": 1.0,
+              "chunk_preview": "knowledge associated with genetic resources; and (c) Model contractual clauses for benefit-sharing arising from the utilization of  traditio"
+            },
+            {
+              "rank": 3,
+              "filename": "02_WIPO_Treaty-GRATK-2024.pdf",
+              "page_number": 2,
+              "score": 1.0,
+              "chunk_preview": "Recognizing the potential role of the patent system in contributing to the protection of genetic  resources and traditional knowledge associ"
+            }
+          ]
+        },
+        {
+          "query_id": "Q10_HINGLISH_NBA",
+          "category": "Hinglish Multilingual",
+          "query_text": "NBA regulations 2014 ke according benefit sharing kitne percent pay karna hota hai?",
+          "expected": "12_India_ABS-Regulations-2014-NBA.pdf",
+          "hit_top1": true,
+          "hit_top3": true,
+          "hit_top5": true,
+          "precision_at_3": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_3": 1.0,
+          "latency_ms": 106976.13,
+          "top_retrieved": [
+            {
+              "rank": 1,
+              "filename": "12_India_ABS-Regulations-2014-NBA.pdf",
+              "page_number": 1,
+              "score": 0.9922,
+              "chunk_preview": "(2) The NBA shall, on being satisfied with the application under sub-regulation (1), enter into a benefit sharing agreement with the applica"
+            },
+            {
+              "rank": 2,
+              "filename": "12_India_ABS-Regulations-2014-NBA.pdf",
+              "page_number": 11,
+              "score": 0.9922,
+              "chunk_preview": "Fair and equitable benefit sharing options The following options, either one or more, may be applied in accordance with mutually agreed term"
+            },
+            {
+              "rank": 3,
+              "filename": "12_India_ABS-Regulations-2014-NBA.pdf",
+              "page_number": 4,
+              "score": 0.9844,
+              "chunk_preview": "9.  Mode of benefit sharing in IPR.  \u2014 (1) The applicant shall, in case of commercializing the IPR obtained, pay to the NBA such monetary an"
+            }
+          ]
+        },
+        {
+          "query_id": "Q11_NEG_DISTRACTOR",
+          "category": "Negative Distractor",
+          "query_text": "What are the regulations for semiconductor wafer manufacturing in Texas cleanroom facilities?",
+          "expected": "NONE (Negative Distractor)",
+          "latency_ms": 96724.18,
+          "max_distractor_score": 0.0003,
+          "top_retrieved": [
+            {
+              "rank": 1,
+              "filename": "12_India_ABS-Regulations-2014-NBA.pdf",
+              "page_number": 7,
+              "score": 0.0003,
+              "chunk_preview": "Note: Application forms for access to biological resources and/ or associated knowledge, guidelines for filling them and form of agreements,"
+            },
+            {
+              "rank": 2,
+              "filename": "30_CBD_Nagoya-Protocol-Full-Text.pdf",
+              "page_number": 9,
+              "score": 0.0001,
+              "chunk_preview": "resources to provide the information specified in the above paragraph  at a designated checkpoint."
+            },
+            {
+              "rank": 3,
+              "filename": "12_India_ABS-Regulations-2014-NBA.pdf",
+              "page_number": 6,
+              "score": 0.0001,
+              "chunk_preview": "and sustainable use of biological resources and to promote livelihoods of the local people from where the biological resources are accessed."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "config_id": "hybrid_rerank_mmr",
+      "config_name": "Hybrid + Qwen Reranker + MMR",
+      "queries": [
+        {
+          "query_id": "Q01_EN_WIPO",
+          "category": "English Legal/Treaty",
+          "query_text": "What are the mandatory disclosure obligations for patent applications based on genetic resources under the WIPO 2024 treaty?",
+          "expected": "02_WIPO_Treaty-GRATK-2024.pdf",
+          "hit_top1": true,
+          "hit_top3": true,
+          "hit_top5": true,
+          "precision_at_3": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_3": 1.0,
+          "latency_ms": 94327.46,
+          "top_retrieved": [
+            {
+              "rank": 1,
+              "filename": "02_WIPO_Treaty-GRATK-2024.pdf",
+              "page_number": 6,
+              "score": 1.0,
+              "chunk_preview": "genetic resources, to comply with any formality requirements  related to such disclosure requirement either upon filing of the international"
+            },
+            {
+              "rank": 2,
+              "filename": "02_WIPO_Treaty-GRATK-2024.pdf",
+              "page_number": 4,
+              "score": 1.0,
+              "chunk_preview": "GRATK/DC/7  page 4  ARTICLE 3  DISCLOSURE REQUIREMENT  3.1 Where the claimed invention in a patent application is based on genetic resources"
+            },
+            {
+              "rank": 3,
+              "filename": "02_WIPO_Treaty-GRATK-2024.pdf",
+              "page_number": 4,
+              "score": 0.9922,
+              "chunk_preview": "3.4  Contracting Parties shall provide guidance to patent applicants on how to meet the  disclosure requirement as well as an opportunity fo"
+            }
+          ]
+        },
+        {
+          "query_id": "Q02_EN_NBA",
+          "category": "English Statutory/Regulations",
+          "query_text": "What is the benefit sharing percentage formula under NBA 2014 Regulations for commercial utilization?",
+          "expected": "12_India_ABS-Regulations-2014-NBA.pdf",
+          "hit_top1": true,
+          "hit_top3": true,
+          "hit_top5": true,
+          "precision_at_3": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_3": 1.0,
+          "latency_ms": 95604.23,
+          "top_retrieved": [
+            {
+              "rank": 1,
+              "filename": "12_India_ABS-Regulations-2014-NBA.pdf",
+              "page_number": 1,
+              "score": 1.0,
+              "chunk_preview": "(2) The NBA or the SBB, as the case may be, shall, on being satisfied with the application under sub-regulation (1), enter into a benefit sh"
+            },
+            {
+              "rank": 2,
+              "filename": "12_India_ABS-Regulations-2014-NBA.pdf",
+              "page_number": 1,
+              "score": 0.9609,
+              "chunk_preview": "(2) The NBA shall, on being satisfied with the application under sub-regulation (1), enter into a benefit sharing agreement with the applica"
+            },
+            {
+              "rank": 3,
+              "filename": "12_India_ABS-Regulations-2014-NBA.pdf",
+              "page_number": 11,
+              "score": 0.9492,
+              "chunk_preview": "Fair and equitable benefit sharing options The following options, either one or more, may be applied in accordance with mutually agreed term"
+            }
+          ]
+        },
+        {
+          "query_id": "Q03_EN_BD_ACT",
+          "category": "English Statutory/Amendment",
+          "query_text": "How does the Biological Diversity Amendment Act 2023 exempt registered AYUSH practitioners and codified traditional knowledge?",
+          "expected": "29_India_Biological-Diversity-Amendment-Act-2023-Gazette.pdf",
+          "hit_top1": true,
+          "hit_top3": true,
+          "hit_top5": true,
+          "precision_at_3": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_3": 1.0,
+          "latency_ms": 97284.73,
+          "top_retrieved": [
+            {
+              "rank": 1,
+              "filename": "29_India_Biological-Diversity-Amendment-Act-2023-Gazette.pdf",
+              "page_number": 2,
+              "score": 0.9844,
+              "chunk_preview": "codified traditional knowledge only for Indians) and information relating to the use of such biological resources, innovations and practices"
+            },
+            {
+              "rank": 2,
+              "filename": "29_India_Biological-Diversity-Amendment-Act-2023-Gazette.pdf",
+              "page_number": 3,
+              "score": 0.9688,
+              "chunk_preview": "No person or entity shall share or transfer any result of the research on any biological resource occurring in, or obtained or accessed from"
+            },
+            {
+              "rank": 3,
+              "filename": "29_India_Biological-Diversity-Amendment-Act-2023-Gazette.pdf",
+              "page_number": 4,
+              "score": 0.9609,
+              "chunk_preview": "(1) No person, other than the person covered under sub-section (2) of section 3, shall access any biological resource and its associated kno"
+            }
+          ]
+        },
+        {
+          "query_id": "Q04_EN_NAGOYA",
+          "category": "English International Protocol",
+          "query_text": "What are the requirements for prior informed consent and mutually agreed terms under the Nagoya Protocol?",
+          "expected": "30_CBD_Nagoya-Protocol-Full-Text.pdf",
+          "hit_top1": true,
+          "hit_top3": true,
+          "hit_top5": true,
+          "precision_at_3": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_3": 1.0,
+          "latency_ms": 435468.51,
+          "top_retrieved": [
+            {
+              "rank": 1,
+              "filename": "30_CBD_Nagoya-Protocol-Full-Text.pdf",
+              "page_number": 8,
+              "score": 1.0,
+              "chunk_preview": "The national focal point shall make information available as follows:  (a) For applicants seeking access to genetic resources, information o"
+            },
+            {
+              "rank": 2,
+              "filename": "30_CBD_Nagoya-Protocol-Full-Text.pdf",
+              "page_number": 6,
+              "score": 1.0,
+              "chunk_preview": "informed consent or approval and  involvement of indigenous and local communities for access to genetic  resources; and (g) Establish clear "
+            },
+            {
+              "rank": 3,
+              "filename": "30_CBD_Nagoya-Protocol-Full-Text.pdf",
+              "page_number": 8,
+              "score": 1.0,
+              "chunk_preview": "The information shall include:  (a)  Legislative, administrative and policy measures on access and  benefit-sharing;  (b)  Information on th"
+            }
+          ]
+        },
+        {
+          "query_id": "Q05_TECH_WIPO_ART3",
+          "category": "Technical Exact/Article",
+          "query_text": "Article 3 of WIPO GRATK Treaty country of origin disclosure",
+          "expected": "02_WIPO_Treaty-GRATK-2024.pdf",
+          "hit_top1": true,
+          "hit_top3": true,
+          "hit_top5": true,
+          "precision_at_3": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_3": 1.0,
+          "latency_ms": 94894.47,
+          "top_retrieved": [
+            {
+              "rank": 1,
+              "filename": "02_WIPO_Treaty-GRATK-2024.pdf",
+              "page_number": 4,
+              "score": 1.0,
+              "chunk_preview": "For  greater certainty, Article 3.2(a) will be implemented without having any effect on the scope of the disclosure  requirement in Article "
+            },
+            {
+              "rank": 2,
+              "filename": "02_WIPO_Treaty-GRATK-2024.pdf",
+              "page_number": 4,
+              "score": 1.0,
+              "chunk_preview": "2 Agreed Statement:  In cases where there is more than one country of origin, the applicant shall disclose the country  of origin from which"
+            },
+            {
+              "rank": 3,
+              "filename": "02_WIPO_Treaty-GRATK-2024.pdf",
+              "page_number": 5,
+              "score": 0.9844,
+              "chunk_preview": "GRATK/DC/7  page 5  ARTICLE 5  SANCTIONS AND REMEDIES  5.1 Each Contracting Party shall put in place appropriate, effective and proportionat"
+            }
+          ]
+        },
+        {
+          "query_id": "Q06_TECH_NBA_FORM1",
+          "category": "Technical Exact/Regulation",
+          "query_text": "Regulation 2 and Form I application to National Biodiversity Authority",
+          "expected": "12_India_ABS-Regulations-2014-NBA.pdf",
+          "hit_top1": true,
+          "hit_top3": true,
+          "hit_top5": true,
+          "precision_at_3": 0.6667,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_3": 0.7039,
+          "latency_ms": 110398.12,
+          "top_retrieved": [
+            {
+              "rank": 1,
+              "filename": "12_India_ABS-Regulations-2014-NBA.pdf",
+              "page_number": 5,
+              "score": 1.0,
+              "chunk_preview": "(2) Any Government Institution which intend to send biological resources to carry out certain urgent studies to avert emergencies like epide"
+            },
+            {
+              "rank": 2,
+              "filename": "29_India_Biological-Diversity-Amendment-Act-2023-Gazette.pdf",
+              "page_number": 7,
+              "score": 0.9844,
+              "chunk_preview": "SEC.  1] THE GAZETTE OF INDIA EXTRAORDINARY 7 (b) after sub-section (3), the following sub-section shall be inserted, namely:\u2014 \"(3A) The Nat"
+            },
+            {
+              "rank": 3,
+              "filename": "12_India_ABS-Regulations-2014-NBA.pdf",
+              "page_number": 7,
+              "score": 0.9844,
+              "chunk_preview": "Note: Application forms for access to biological resources and/ or associated knowledge, guidelines for filling them and form of agreements,"
+            }
+          ]
+        },
+        {
+          "query_id": "Q07_HI_NAGOYA",
+          "category": "Hindi (Devanagari)",
+          "query_text": "\u0928\u093e\u0917\u094b\u092f\u093e \u092a\u094d\u0930\u094b\u091f\u094b\u0915\u0949\u0932 \u0915\u0947 \u0924\u0939\u0924 \u0906\u0928\u0941\u0935\u0902\u0936\u093f\u0915 \u0938\u0902\u0938\u093e\u0927\u0928\u094b\u0902 \u0915\u0947 \u0909\u092a\u092f\u094b\u0917 \u0914\u0930 \u0932\u093e\u092d \u0938\u093e\u091d\u093e\u0915\u0930\u0923 \u0915\u0947 \u0915\u094d\u092f\u093e \u0928\u093f\u092f\u092e \u0939\u0948\u0902?",
+          "expected": "30_CBD_Nagoya-Protocol-Full-Text.pdf",
+          "hit_top1": true,
+          "hit_top3": true,
+          "hit_top5": true,
+          "precision_at_3": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_3": 1.0,
+          "latency_ms": 204589.44,
+          "top_retrieved": [
+            {
+              "rank": 1,
+              "filename": "30_CBD_Nagoya-Protocol-Full-Text.pdf",
+              "page_number": 6,
+              "score": 1.0,
+              "chunk_preview": "6 Nagoya Protocol on Access and Benefit-sharing 7 Nagoya Protocol on Access and Benefit-sharing genetic resources where they have the establ"
+            },
+            {
+              "rank": 2,
+              "filename": "30_CBD_Nagoya-Protocol-Full-Text.pdf",
+              "page_number": 9,
+              "score": 1.0,
+              "chunk_preview": "12 Nagoya Protocol on Access and Benefit-sharing 13 Nagoya Protocol on Access and Benefit-sharing Article 17 MONITORING THE UTILIZATION OF G"
+            },
+            {
+              "rank": 3,
+              "filename": "30_CBD_Nagoya-Protocol-Full-Text.pdf",
+              "page_number": 3,
+              "score": 1.0,
+              "chunk_preview": "Summary: \u201cTh  is booklet contains the text and annex of the Nagoya Protocol on Access to Genetic  Resources and the Fair and Equitable Shari"
+            }
+          ]
+        },
+        {
+          "query_id": "Q08_HI_AYUSH",
+          "category": "Hindi (Devanagari)",
+          "query_text": "\u092d\u093e\u0930\u0924\u0940\u092f \u091c\u0948\u0935\u093f\u0915 \u0935\u093f\u0935\u093f\u0927\u0924\u093e \u0938\u0902\u0936\u094b\u0927\u0928 \u0905\u0927\u093f\u0928\u093f\u092f\u092e \u0968\u0966\u0968\u0969 \u092e\u0947\u0902 \u0906\u092f\u0941\u0937 \u091a\u093f\u0915\u093f\u0924\u094d\u0938\u0915\u094b\u0902 \u0915\u094b \u0915\u094d\u092f\u093e \u091b\u0942\u091f \u0926\u0940 \u0917\u0908 \u0939\u0948?",
+          "expected": "29_India_Biological-Diversity-Amendment-Act-2023-Gazette.pdf",
+          "hit_top1": true,
+          "hit_top3": true,
+          "hit_top5": true,
+          "precision_at_3": 0.6667,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_3": 0.7039,
+          "latency_ms": 827709.78,
+          "top_retrieved": [
+            {
+              "rank": 1,
+              "filename": "29_India_Biological-Diversity-Amendment-Act-2023-Gazette.pdf",
+              "page_number": 1,
+              "score": 0.9492,
+              "chunk_preview": "THE BIOLOGICAL DIVERSITY (AMENDMENT) ACT, 2023 NO.  10 OF 2023 [3rd August, 2023.] An Act further to amend the Biological Diversity Act, 200"
+            },
+            {
+              "rank": 2,
+              "filename": "12_India_ABS-Regulations-2014-NBA.pdf",
+              "page_number": 1,
+              "score": 0.3066,
+              "chunk_preview": "MINISTRY OF ENVIRONMENT, FORESTS AND CLIMATE CHANGE (National Biodiversity Authority) NOTIFICATION New Delhi, the 21st November, 2014 G.S.R "
+            },
+            {
+              "rank": 3,
+              "filename": "29_India_Biological-Diversity-Amendment-Act-2023-Gazette.pdf",
+              "page_number": 5,
+              "score": 0.0192,
+              "chunk_preview": "Welfare; (iii ) Ayurveda, Unani, Siddha, Sowa Rigpa, Yoga and Naturopathy and Homoeopathy; (iv) Biotechnology; (v) Environment and Climate C"
+            }
+          ]
+        },
+        {
+          "query_id": "Q09_HINGLISH_WIPO",
+          "category": "Hinglish Multilingual",
+          "query_text": "Patent file karte waqt genetic resources aur traditional knowledge ka source disclose karna kyu zaroori hai?",
+          "expected": "02_WIPO_Treaty-GRATK-2024.pdf",
+          "hit_top1": true,
+          "hit_top3": true,
+          "hit_top5": true,
+          "precision_at_3": 0.6667,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_3": 0.7039,
+          "latency_ms": 100648.1,
+          "top_retrieved": [
+            {
+              "rank": 1,
+              "filename": "02_WIPO_Treaty-GRATK-2024.pdf",
+              "page_number": 3,
+              "score": 1.0,
+              "chunk_preview": "\u201cSource of traditional knowledge associated with genetic resources\u201d means any source  from which the applicant has obtained the traditional "
+            },
+            {
+              "rank": 2,
+              "filename": "30_CBD_Nagoya-Protocol-Full-Text.pdf",
+              "page_number": 7,
+              "score": 1.0,
+              "chunk_preview": "knowledge associated with genetic resources; and (c) Model contractual clauses for benefit-sharing arising from the utilization of  traditio"
+            },
+            {
+              "rank": 3,
+              "filename": "02_WIPO_Treaty-GRATK-2024.pdf",
+              "page_number": 2,
+              "score": 1.0,
+              "chunk_preview": "Recognizing the potential role of the patent system in contributing to the protection of genetic  resources and traditional knowledge associ"
+            }
+          ]
+        },
+        {
+          "query_id": "Q10_HINGLISH_NBA",
+          "category": "Hinglish Multilingual",
+          "query_text": "NBA regulations 2014 ke according benefit sharing kitne percent pay karna hota hai?",
+          "expected": "12_India_ABS-Regulations-2014-NBA.pdf",
+          "hit_top1": true,
+          "hit_top3": true,
+          "hit_top5": true,
+          "precision_at_3": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_3": 1.0,
+          "latency_ms": 94292.25,
+          "top_retrieved": [
+            {
+              "rank": 1,
+              "filename": "12_India_ABS-Regulations-2014-NBA.pdf",
+              "page_number": 1,
+              "score": 0.9922,
+              "chunk_preview": "(2) The NBA shall, on being satisfied with the application under sub-regulation (1), enter into a benefit sharing agreement with the applica"
+            },
+            {
+              "rank": 2,
+              "filename": "12_India_ABS-Regulations-2014-NBA.pdf",
+              "page_number": 11,
+              "score": 0.9922,
+              "chunk_preview": "Fair and equitable benefit sharing options The following options, either one or more, may be applied in accordance with mutually agreed term"
+            },
+            {
+              "rank": 3,
+              "filename": "12_India_ABS-Regulations-2014-NBA.pdf",
+              "page_number": 4,
+              "score": 0.9844,
+              "chunk_preview": "9.  Mode of benefit sharing in IPR.  \u2014 (1) The applicant shall, in case of commercializing the IPR obtained, pay to the NBA such monetary an"
+            }
+          ]
+        },
+        {
+          "query_id": "Q11_NEG_DISTRACTOR",
+          "category": "Negative Distractor",
+          "query_text": "What are the regulations for semiconductor wafer manufacturing in Texas cleanroom facilities?",
+          "expected": "NONE (Negative Distractor)",
+          "latency_ms": 101443.12,
+          "max_distractor_score": 0.0003,
+          "top_retrieved": [
+            {
+              "rank": 1,
+              "filename": "12_India_ABS-Regulations-2014-NBA.pdf",
+              "page_number": 7,
+              "score": 0.0003,
+              "chunk_preview": "Note: Application forms for access to biological resources and/ or associated knowledge, guidelines for filling them and form of agreements,"
+            },
+            {
+              "rank": 2,
+              "filename": "30_CBD_Nagoya-Protocol-Full-Text.pdf",
+              "page_number": 9,
+              "score": 0.0001,
+              "chunk_preview": "resources to provide the information specified in the above paragraph  at a designated checkpoint."
+            },
+            {
+              "rank": 3,
+              "filename": "12_India_ABS-Regulations-2014-NBA.pdf",
+              "page_number": 6,
+              "score": 0.0001,
+              "chunk_preview": "and sustainable use of biological resources and to promote livelihoods of the local people from where the biological resources are accessed."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

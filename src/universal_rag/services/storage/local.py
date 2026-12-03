@@ -15,6 +15,16 @@ logger = logging.getLogger(__name__)
 CHUNK_BUFFER_SIZE = 64 * 1024  # 64 KB read buffer
 
 
+WINDOWS_RESERVED_NAMES = {
+    "CON",
+    "PRN",
+    "AUX",
+    "NUL",
+    *(f"COM{i}" for i in range(1, 10)),
+    *(f"LPT{i}" for i in range(1, 10)),
+}
+
+
 class LocalStorage(BaseDocumentStorage):
     """Stores raw documents on the local filesystem with path-traversal protection."""
 
@@ -24,8 +34,29 @@ class LocalStorage(BaseDocumentStorage):
 
     def _resolve_key(self, storage_key: str) -> Path:
         """Resolve storage key to an absolute path, ensuring it stays within base_dir."""
+        # Forbid absolute paths, drive-relative paths, and NTFS Alternate Data Streams
+        if (
+            ":" in storage_key
+            or storage_key.startswith(("/", "\\"))
+            or Path(storage_key).is_absolute()
+        ):
+            raise StorageError(
+                "Access denied: path traversal attempt detected.",
+                details={"storage_key": storage_key},
+            )
+
         # Normalize forward/back slashes
         clean_key = storage_key.replace("\\", "/").strip("/")
+
+        # Reject Windows reserved system device names (e.g. CON, NUL, AUX)
+        for part in Path(clean_key).parts:
+            stem = part.split(".")[0].upper()
+            if stem in WINDOWS_RESERVED_NAMES:
+                raise StorageError(
+                    "Access denied: reserved system device name detected.",
+                    details={"storage_key": storage_key, "part": part},
+                )
+
         target_path = (self.base_dir / clean_key).resolve()
         if not target_path.is_relative_to(self.base_dir):
             raise StorageError(

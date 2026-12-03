@@ -16,6 +16,7 @@ class VectorPoint:
     document_id: str
     chunk_index: int
     content: str
+    version: int = 1
     metadata: dict[str, Any] = field(default_factory=dict)
 
     def to_payload(self) -> dict[str, Any]:
@@ -25,6 +26,7 @@ class VectorPoint:
             "dataset_id": self.dataset_id,
             "document_id": self.document_id,
             "chunk_index": self.chunk_index,
+            "version": self.version,
             "content": self.content,
             "metadata": self.metadata,
         }
@@ -41,6 +43,7 @@ class VectorSearchResult:
     document_id: str
     chunk_index: int
     content: str
+    version: int = 1
     metadata: dict[str, Any] = field(default_factory=dict)
 
 
@@ -82,8 +85,29 @@ class BaseVectorStore(ABC):
         """Perform nearest-neighbor vector similarity search with optional payload filtering."""
 
     @abstractmethod
+    async def sparse_search(
+        self,
+        collection_name: str,
+        query_text: str,
+        limit: int = 10,
+        dataset_ids: list[str] | None = None,
+        filter_criteria: dict[str, Any] | None = None,
+    ) -> list[VectorSearchResult]:
+        """Perform lexical/BM25 keyword search on document chunks."""
+
+    @abstractmethod
     async def delete_by_document_id(self, collection_name: str, document_id: str) -> None:
         """Remove all vector chunks belonging to a document."""
+
+    @abstractmethod
+    async def delete_by_document_version(
+        self,
+        collection_name: str,
+        document_id: str,
+        version: int | None = None,
+        older_than_version: int | None = None,
+    ) -> None:
+        """Remove vector chunks for a specific document version or older versions."""
 
     @abstractmethod
     async def delete_by_dataset_id(self, collection_name: str, dataset_id: str) -> None:

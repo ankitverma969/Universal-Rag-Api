@@ -120,6 +120,40 @@ class QdrantVectorStore(BaseVectorStore):
                             "required_dimension": dimension,
                         },
                     )
+
+            # Ensure payload indexes for filtering, deletion, and sparse search (idempotent)
+            for field in ("document_id", "dataset_id"):
+                try:
+                    await self.client.create_payload_index(
+                        collection_name=collection_name,
+                        field_name=field,
+                        field_schema=qmodels.PayloadSchemaType.KEYWORD,
+                    )
+                except Exception:
+                    pass
+
+            try:
+                await self.client.create_payload_index(
+                    collection_name=collection_name,
+                    field_name="version",
+                    field_schema=qmodels.PayloadSchemaType.INTEGER,
+                )
+            except Exception:
+                pass
+
+            try:
+                await self.client.create_payload_index(
+                    collection_name=collection_name,
+                    field_name="content",
+                    field_schema=qmodels.TextIndexParams(
+                        type=qmodels.TextIndexType.TEXT,
+                        tokenizer=qmodels.TokenizerType.MULTILINGUAL,
+                        lowercase=True,
+                    ),
+                )
+            except Exception:
+                pass
+
         except ConflictError:
             raise
         except Exception as exc:
@@ -221,6 +255,7 @@ class QdrantVectorStore(BaseVectorStore):
                         document_id=str(payload.get("document_id", "")),
                         chunk_index=int(payload.get("chunk_index", 0)),
                         content=str(payload.get("content", "")),
+                        version=int(payload.get("version", 1)),
                         metadata=dict(payload.get("metadata", {})),
                     )
                 )
@@ -230,6 +265,119 @@ class QdrantVectorStore(BaseVectorStore):
             logger.error("Failed querying vectors from %s: %s", collection_name, safe_msg)
             raise VectorStoreError(
                 f"Search failed for collection '{collection_name}'", {"details": safe_msg}
+            ) from exc
+
+    async def sparse_search(
+        self,
+        collection_name: str,
+        query_text: str,
+        limit: int = 10,
+        dataset_ids: list[str] | None = None,
+        filter_criteria: dict[str, Any] | None = None,
+    ) -> list[VectorSearchResult]:
+        """Perform lexical keyword search on document chunks in Qdrant with BM25 scoring."""
+        try:
+            must_conditions: list[qmodels.Condition] = []
+
+            # Filter by datasets if specified
+            if dataset_ids:
+                must_conditions.append(
+                    qmodels.FieldCondition(
+                        key="dataset_id",
+                        match=qmodels.MatchAny(any=dataset_ids),
+                    )
+                )
+
+            # Additional key-value filters
+            if filter_criteria:
+                for k, v in filter_criteria.items():
+                    must_conditions.append(
+                        qmodels.FieldCondition(
+                            key=f"metadata.{k}",
+                            match=qmodels.MatchValue(value=v),
+                        )
+                    )
+
+            query_filter = qmodels.Filter(must=must_conditions) if must_conditions else None
+
+            # 1. Primary path: MatchText filter for independent collection-wide sparse discovery
+            text_conditions = list(must_conditions)
+            text_conditions.append(
+                qmodels.FieldCondition(
+                    key="content",
+                    match=qmodels.MatchText(text=query_text),
+                )
+            )
+            text_filter = qmodels.Filter(must=text_conditions)
+
+            points_res: list[Any] = []
+            scroll_limit = max(limit * 3, 50)
+            try:
+                scroll_res, _ = await self.client.scroll(
+                    collection_name=collection_name,
+                    scroll_filter=text_filter,
+                    limit=scroll_limit,
+                    with_payload=True,
+                    with_vectors=False,
+                )
+                points_res = list(scroll_res)
+            except Exception as exc:
+                logger.debug(
+                    "MatchText text filter query failed; falling back to base filter scroll: %s",
+                    exc,
+                )
+
+            # 2. Fallback path if MatchText returns 0 or fails (e.g. index missing or mock client in tests)
+            if not points_res:
+                scroll_res, _ = await self.client.scroll(
+                    collection_name=collection_name,
+                    scroll_filter=query_filter,
+                    limit=scroll_limit,
+                    with_payload=True,
+                    with_vectors=False,
+                )
+                points_res = list(scroll_res)
+
+            if not points_res:
+                return []
+
+            from universal_rag.services.retrieval.hybrid import BM25Scorer
+
+            candidates: list[VectorSearchResult] = []
+            contents: list[str] = []
+            for r in points_res:
+                payload = dict(r.payload or {})
+                chunk_content = str(payload.get("content", ""))
+                contents.append(chunk_content)
+                candidates.append(
+                    VectorSearchResult(
+                        id=str(r.id),
+                        score=0.0,
+                        knowledge_base_id=str(payload.get("knowledge_base_id", "")),
+                        dataset_id=str(payload.get("dataset_id", "")),
+                        document_id=str(payload.get("document_id", "")),
+                        chunk_index=int(payload.get("chunk_index", 0)),
+                        content=chunk_content,
+                        version=int(payload.get("version", 1)),
+                        metadata=dict(payload.get("metadata", {})),
+                    )
+                )
+
+            scorer = BM25Scorer()
+            scores = scorer.score_documents(query_text, contents)
+
+            for cand, s in zip(candidates, scores, strict=True):
+                cand.score = s
+
+            # Filter out chunks with 0 lexical relevance and sort descending by BM25 score
+            relevant = [c for c in candidates if c.score > 0.0]
+            relevant.sort(key=lambda c: c.score, reverse=True)
+            return relevant[:limit]
+        except Exception as exc:
+            safe_msg = sanitize_qdrant_error(str(exc))
+            logger.error("Failed sparse search from %s: %s", collection_name, safe_msg)
+            raise VectorStoreError(
+                f"Sparse search failed for collection '{collection_name}'", {"details": safe_msg}
             ) from exc
 
     async def delete_by_document_id(self, collection_name: str, document_id: str) -> None:
@@ -253,6 +401,70 @@ class QdrantVectorStore(BaseVectorStore):
             logger.error("Failed deleting document %s vectors: %s", document_id, safe_msg)
             raise VectorStoreError(
                 f"Delete failed for document '{document_id}'", {"details": safe_msg}
+            ) from exc
+
+    async def delete_by_document_version(
+        self,
+        collection_name: str,
+        document_id: str,
+        version: int | None = None,
+        older_than_version: int | None = None,
+    ) -> None:
+        """Delete points for a document matching a specific version or older versions."""
+        try:
+            must_conditions: list[qmodels.Condition] = [
+                qmodels.FieldCondition(
+                    key="document_id",
+                    match=qmodels.MatchValue(value=document_id),
+                )
+            ]
+            if version is not None:
+                if version == 1:
+                    must_conditions.append(
+                        qmodels.Filter(
+                            should=[
+                                qmodels.FieldCondition(
+                                    key="version", match=qmodels.MatchValue(value=1)
+                                ),
+                                qmodels.IsEmptyCondition(
+                                    is_empty=qmodels.PayloadField(key="version")
+                                ),
+                            ]
+                        )
+                    )
+                else:
+                    must_conditions.append(
+                        qmodels.FieldCondition(
+                            key="version",
+                            match=qmodels.MatchValue(value=version),
+                        )
+                    )
+            if older_than_version is not None:
+                must_conditions.append(
+                    qmodels.Filter(
+                        should=[
+                            qmodels.FieldCondition(
+                                key="version",
+                                range=qmodels.Range(lt=older_than_version),
+                            ),
+                            qmodels.IsEmptyCondition(is_empty=qmodels.PayloadField(key="version")),
+                        ]
+                    )
+                )
+
+            doc_filter = qmodels.Filter(must=must_conditions)
+            await self.client.delete(
+                collection_name=collection_name,
+                points_selector=doc_filter,
+                wait=True,
+            )
+        except Exception as exc:
+            safe_msg = sanitize_qdrant_error(str(exc))
+            logger.error(
+                "Failed deleting document %s vectors by version: %s", document_id, safe_msg
+            )
+            raise VectorStoreError(
+                f"Delete failed for document '{document_id}' by version", {"details": safe_msg}
             ) from exc
 
     async def delete_by_dataset_id(self, collection_name: str, dataset_id: str) -> None:

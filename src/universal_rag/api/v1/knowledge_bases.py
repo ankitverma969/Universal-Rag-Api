@@ -24,8 +24,8 @@ router = APIRouter(prefix="/knowledge-bases", tags=["Knowledge Bases"])
 )
 async def create_knowledge_base(
     payload: KnowledgeBaseCreate,
-    service: KBServiceDep,
     admin_auth: AdminAuthDep,
+    service: KBServiceDep,
 ) -> APIResponse[KnowledgeBaseResponse]:
     """Create a new Knowledge Base, provision its Qdrant collection, and persist metadata."""
     actor = admin_auth.get("sub", "admin")
@@ -95,8 +95,8 @@ async def get_knowledge_base(
 async def update_knowledge_base(
     knowledge_base_id: uuid.UUID,
     payload: KnowledgeBaseUpdate,
-    service: KBServiceDep,
     admin_auth: AdminAuthDep,
+    service: KBServiceDep,
 ) -> APIResponse[KnowledgeBaseResponse]:
     """Update supported metadata fields for an existing Knowledge Base."""
     actor = admin_auth.get("sub", "admin")
@@ -116,8 +116,8 @@ async def update_knowledge_base(
 )
 async def delete_knowledge_base(
     knowledge_base_id: uuid.UUID,
-    service: KBServiceDep,
     admin_auth: AdminAuthDep,
+    service: KBServiceDep,
     force: bool = Query(
         default=False,
         description="Force deletion including all contained datasets and vectors.",

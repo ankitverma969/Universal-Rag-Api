@@ -70,9 +70,9 @@ async def test_v1_module_stubs_return_501(async_client: AsyncClient) -> None:
     )
     assert crawl_resp.status_code == 501
 
-    # Test retrieval stub (Phase 5)
+    # Test retrieval endpoint requires authentication (Phase 4 active)
     retrieval_resp = await async_client.post(
         "/api/v1/retrieval",
-        json={"query": "test query", "knowledge_base_id": "kb-1"},
+        json={"query": "test query", "knowledge_base_id": "00000000-0000-0000-0000-000000000001"},
     )
-    assert retrieval_resp.status_code == 501
+    assert retrieval_resp.status_code == 401
